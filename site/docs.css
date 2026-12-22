@@ -389,7 +389,12 @@ body.docs-page main.docs-layout {
   color: var(--muted);
   font-size: .83rem;
 }
-html[lang="en"] .docs-lang-note {
+html[lang="en"] .docs-lang-note,
+html[lang="en"] .docs-lang-ko,
+body.has-ko .docs-lang-note {
+  display: none;
+}
+html[lang="ko"] body.has-ko .docs-lang-en {
   display: none;
 }
 

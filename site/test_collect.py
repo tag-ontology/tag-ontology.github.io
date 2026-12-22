@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from build_docs import render_markdown, rewrite_url
+from build_docs import localized_doc_path, render_doc_page, render_markdown, rewrite_url
 from collect import build_site, combine_counters, counter_changes, group_weeks, npm_days, openvsx_cumulative
 
 
@@ -73,6 +73,47 @@ class MetricsTest(unittest.TestCase):
         self.assertIn('href="../../obsidian/installation/" data-local-link', html)
         self.assertIn('href="../../core/cli/" data-local-link', html)
         self.assertIn('href="https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/README.md"', html)
+
+    def test_doc_page_renders_optional_korean_translation_and_rewrites_ko_links(self):
+        self.assertEqual(localized_doc_path("docs/usage.md", "ko"), "docs/ko/usage.md")
+        self.assertIsNone(localized_doc_path("packages/ui/README.md", "ko"))
+
+        manifest = {
+            "owner": "NamhyeonKo",
+            "groups": [
+                {
+                    "id": "vscode",
+                    "titleKey": "docsGroupVscode",
+                    "repo": "vscode-tag-ontology",
+                    "branch": "main",
+                    "pages": [
+                        {"slug": "vscode/installation", "path": "docs/installation.md", "title": "Installation", "titleKey": "docsPageVscodeInstall"},
+                        {"slug": "vscode/usage", "path": "docs/usage.md", "title": "Usage", "titleKey": "docsPageVscodeUsage"},
+                    ],
+                }
+            ],
+        }
+        routes = {
+            ("vscode-tag-ontology", "docs/installation.md"): "vscode/installation",
+            ("vscode-tag-ontology", "docs/usage.md"): "vscode/usage",
+        }
+        html = render_doc_page(
+            manifest=manifest,
+            group=manifest["groups"][0],
+            page=manifest["groups"][0]["pages"][1],
+            prev_page=manifest["groups"][0]["pages"][0],
+            next_page=None,
+            markdown="# Usage\n\n## Setup\n\nSee [Install](installation.md).\n",
+            doc_routes=routes,
+            ko_markdown="# 사용법\n\n## 초기 설정\n\n[설치](installation.md)를 참고하세요.\n",
+            ko_source_path="docs/ko/usage.md",
+        )
+        self.assertIn('<body class="docs-page has-ko">', html)
+        self.assertIn('<h1 class="docs-lang-en">Usage</h1>', html)
+        self.assertIn('<h1 class="docs-lang-ko">사용법</h1>', html)
+        self.assertIn('href="#ko-초기-설정"', html)
+        self.assertIn("docs/ko/usage.md", html)
+        self.assertIn('href="../../vscode/installation/" data-local-link>설치</a>', html)
 
     def test_build_separates_landing_from_stats_data(self):
         with TemporaryDirectory() as directory:

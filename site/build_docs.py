@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import posixpath
 import re
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 SITE_ROOT = Path(__file__).resolve().parent
@@ -110,6 +111,9 @@ def rewrite_url(
         return f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{resolved}", False
 
     target_slug = doc_routes.get((repo, resolved))
+    if not target_slug:
+        canonical = re.sub(r"^docs/[a-z]{2}(?:-[A-Za-z]{2})?/", "docs/", resolved)
+        target_slug = doc_routes.get((repo, canonical))
     if target_slug:
         return f"{depth_to_docs}{target_slug}/{anchor}", True
 
@@ -167,7 +171,12 @@ def render_inline_formatting(escaped: str, tokens: list[str]) -> str:
     return escaped
 
 
-def render_markdown(markdown: str, link_resolver) -> tuple[str, str, list[tuple[int, str, str]]]:
+def render_markdown(
+    markdown: str,
+    link_resolver,
+    *,
+    id_prefix: str = "",
+) -> tuple[str, str, list[tuple[int, str, str]]]:
     """Convert GFM Markdown to HTML. Returns (h1_title, body_html, toc_headings)."""
     lines = markdown.replace("\r\n", "\n").split("\n")
     out: list[str] = []
@@ -236,7 +245,7 @@ def render_markdown(markdown: str, link_resolver) -> tuple[str, str, list[tuple[
                 h1_title = re.sub(r"`([^`]*)`", r"\1", raw_text)
                 i += 1
                 continue
-            hid = slugify(raw_text, seen_ids)
+            hid = f"{id_prefix}{slugify(raw_text, seen_ids)}"
             rendered = render_inline(raw_text, link_resolver)
             if level in (2, 3):
                 plain = unescape(re.sub(r"<[^>]+>", "", rendered))
@@ -383,6 +392,13 @@ def _parse_list(lines: list[str], start: int, base_indent: int, link_resolver) -
     return f"<{tag}>{li_html}</{tag}>", i
 
 
+def localized_doc_path(rel_path: str, lang: str) -> str | None:
+    """Map docs/<path> to docs/<lang>/<path> for optional translated editions."""
+    if rel_path.startswith("docs/") and not rel_path.startswith(f"docs/{lang}/"):
+        return f"docs/{lang}/{rel_path[len('docs/'):]}"
+    return None
+
+
 def load_source_markdown(owner: str, repo: str, branch: str, rel_path: str) -> str:
     local_candidate = (WORKSPACE_ROOT / repo) / rel_path
     if local_candidate.is_file():
@@ -391,6 +407,25 @@ def load_source_markdown(owner: str, repo: str, branch: str, rel_path: str) -> s
     req = Request(raw_url, headers={"User-Agent": "TagOntology-Docs-Builder"})
     with urlopen(req, timeout=20) as response:
         return response.read().decode("utf-8")
+
+
+def load_optional_markdown(owner: str, repo: str, branch: str, rel_path: str | None) -> str | None:
+    """Return translated Markdown if present locally or on GitHub; otherwise None."""
+    if not rel_path:
+        return None
+    repo_dir = WORKSPACE_ROOT / repo
+    if repo_dir.is_dir():
+        local_candidate = repo_dir / rel_path
+        return local_candidate.read_text(encoding="utf-8") if local_candidate.is_file() else None
+    raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{rel_path}"
+    req = Request(raw_url, headers={"User-Agent": "TagOntology-Docs-Builder"})
+    try:
+        with urlopen(req, timeout=20) as response:
+            return response.read().decode("utf-8")
+    except HTTPError as err:
+        if err.code == 404:
+            return None
+        raise
 
 
 def render_sidebar_html(manifest: dict, current_slug: str, depth_to_docs: str) -> str:
@@ -442,6 +477,8 @@ def render_doc_page(
     next_page: dict | None,
     markdown: str,
     doc_routes: dict[tuple[str, str], str],
+    ko_markdown: str | None = None,
+    ko_source_path: str | None = None,
 ) -> str:
     owner = manifest["owner"]
     repo = group["repo"]
@@ -451,35 +488,94 @@ def render_doc_page(
     depth_to_docs = "../" * depth
     depth_to_root = "../" * (depth + 1)
 
-    def link_resolver(url: str, is_image: bool = False) -> tuple[str, bool]:
-        return rewrite_url(
-            url,
-            owner=owner,
-            repo=repo,
-            branch=branch,
-            source_path=page["path"],
-            current_slug=slug,
-            doc_routes=doc_routes,
-            is_image=is_image,
-        )
+    def make_resolver(source_path: str):
+        def _resolve(url: str, is_image: bool = False) -> tuple[str, bool]:
+            return rewrite_url(
+                url,
+                owner=owner,
+                repo=repo,
+                branch=branch,
+                source_path=source_path,
+                current_slug=slug,
+                doc_routes=doc_routes,
+                is_image=is_image,
+            )
 
-    h1_title, body_html, toc = render_markdown(markdown, link_resolver)
+        return _resolve
+
+    h1_title, body_html, toc = render_markdown(markdown, make_resolver(page["path"]))
     heading = h1_title or page["title"]
     github_url = f"https://github.com/{owner}/{repo}/blob/{branch}/{page['path']}"
     sidebar_html = render_sidebar_html(manifest, slug, depth_to_docs)
 
-    toc_html = ""
-    if toc:
-        toc_items = "".join(
+    has_ko = bool(ko_markdown and ko_source_path)
+    ko_heading = ""
+    ko_body_html = ""
+    ko_toc: list[tuple[int, str, str]] = []
+    ko_github_url = ""
+    if has_ko:
+        assert ko_markdown is not None and ko_source_path is not None
+        ko_h1, ko_body_html, ko_toc = render_markdown(
+            ko_markdown,
+            make_resolver(ko_source_path),
+            id_prefix="ko-",
+        )
+        ko_heading = ko_h1 or heading
+        ko_github_url = f"https://github.com/{owner}/{repo}/blob/{branch}/{ko_source_path}"
+
+    def _toc_ul(entries: list[tuple[int, str, str]], cls: str = "") -> str:
+        if not entries:
+            return ""
+        items = "".join(
             f'<li class="toc-l{lvl}"><a href="#{hid}">{escape(text)}</a></li>'
-            for lvl, hid, text in toc
+            for lvl, hid, text in entries
+        )
+        cls_attr = f' class="{cls}"' if cls else ""
+        return f"<ul{cls_attr}>{items}</ul>"
+
+    toc_html = ""
+    if toc or ko_toc:
+        toc_lists = (
+            _toc_ul(toc, "docs-lang-en") + _toc_ul(ko_toc or toc, "docs-lang-ko")
+            if has_ko
+            else _toc_ul(toc)
         )
         toc_html = (
             '<aside class="docs-toc" aria-label="On this page">'
             '<div class="docs-toc-title" data-text="docsOnThisPage">On this page</div>'
-            f"<ul>{toc_items}</ul>"
+            f"{toc_lists}"
             "</aside>"
         )
+
+    if has_ko:
+        assert ko_source_path is not None
+        heading_html = (
+            f'<h1 class="docs-lang-en">{escape(heading)}</h1>\n'
+            f'        <h1 class="docs-lang-ko">{escape(ko_heading)}</h1>'
+        )
+        meta_html = (
+            '<div class="docs-source-meta docs-lang-en">\n'
+            f'          <code>{escape(repo)}/{escape(page["path"])}</code>\n'
+            f'          <a href="{escape(github_url, quote=True)}" data-text="docsEditGithub">Edit on GitHub ↗</a>\n'
+            "        </div>\n"
+            '        <div class="docs-source-meta docs-lang-ko">\n'
+            f'          <code>{escape(repo)}/{escape(ko_source_path)}</code>\n'
+            f'          <a href="{escape(ko_github_url, quote=True)}" data-text="docsEditGithub">Edit on GitHub ↗</a>\n'
+            "        </div>"
+        )
+        content_html = (
+            f'<div class="docs-content docs-lang-en">\n        {body_html}\n      </div>\n'
+            f'      <div class="docs-content docs-lang-ko">\n        {ko_body_html}\n      </div>'
+        )
+    else:
+        heading_html = f"<h1>{escape(heading)}</h1>"
+        meta_html = (
+            '<div class="docs-source-meta">\n'
+            f'          <code>{escape(repo)}/{escape(page["path"])}</code>\n'
+            f'          <a href="{escape(github_url, quote=True)}" data-text="docsEditGithub">Edit on GitHub ↗</a>\n'
+            "        </div>"
+        )
+        content_html = f'<div class="docs-content">\n        {body_html}\n      </div>'
 
     prev_html = ""
     if prev_page:
@@ -502,6 +598,7 @@ def render_doc_page(
 
     pager_html = f'<nav class="docs-pager" aria-label="Pagination">{prev_html}{next_html}</nav>' if (prev_html or next_html) else ""
     layout_cls = "wrap docs-layout docs-layout-3col" if toc_html else "wrap docs-layout"
+    body_cls = "docs-page has-ko" if has_ko else "docs-page"
 
     return f"""<!doctype html>
 <html lang="en">
@@ -516,7 +613,7 @@ def render_doc_page(
   <script src="{depth_to_root}locales.js" defer></script>
   <script src="{depth_to_root}locale-ui.js" defer></script>
 </head>
-<body class="docs-page">
+<body class="{body_cls}">
   <header class="top">
     <nav class="wrap" aria-label="Main navigation" data-label="nav">
       <a class="wordmark" href="{depth_to_root}" data-local-link>
@@ -548,17 +645,12 @@ def render_doc_page(
           <span aria-hidden="true">/</span>
           <span data-text="{group['titleKey']}">{escape(group['id'])}</span>
         </div>
-        <h1>{escape(heading)}</h1>
-        <div class="docs-source-meta">
-          <code>{escape(repo)}/{escape(page['path'])}</code>
-          <a href="{escape(github_url, quote=True)}" data-text="docsEditGithub">Edit on GitHub ↗</a>
-        </div>
+        {heading_html}
+        {meta_html}
         <p class="docs-lang-note" data-text="docsEnglishNote">This guide is maintained in English in its source repository.</p>
       </header>
 
-      <div class="docs-content">
-        {body_html}
-      </div>
+      {content_html}
 
       {pager_html}
     </article>
@@ -597,11 +689,13 @@ def build_docs(output_docs_dir: Path, manifest_path: Path = MANIFEST_PATH) -> li
             doc_routes[(group["repo"], page["path"])] = page["slug"]
             flat_pages.append((group, page))
 
-    # Fetch / read all Markdown sources in parallel
-    def fetch_item(item: tuple[dict, dict]) -> tuple[dict, dict, str]:
+    # Fetch / read all Markdown sources (+ optional docs/ko/ translations) in parallel
+    def fetch_item(item: tuple[dict, dict]) -> tuple[dict, dict, str, str | None, str | None]:
         grp, pg = item
         md = load_source_markdown(owner, grp["repo"], grp["branch"], pg["path"])
-        return grp, pg, md
+        ko_path = localized_doc_path(pg["path"], "ko")
+        ko_md = load_optional_markdown(owner, grp["repo"], grp["branch"], ko_path)
+        return grp, pg, md, ko_md, ko_path
 
     with ThreadPoolExecutor() as pool:
         loaded = list(pool.map(fetch_item, flat_pages))
@@ -612,7 +706,7 @@ def build_docs(output_docs_dir: Path, manifest_path: Path = MANIFEST_PATH) -> li
     ]
 
     built: list[str] = []
-    for idx, (group, page, md) in enumerate(loaded):
+    for idx, (group, page, md, ko_md, ko_path) in enumerate(loaded):
         prev_meta = ordered_meta[idx]  # philosophy precedes first repo page
         next_meta = ordered_meta[idx + 2] if idx + 2 < len(ordered_meta) else None
         html = render_doc_page(
@@ -623,6 +717,8 @@ def build_docs(output_docs_dir: Path, manifest_path: Path = MANIFEST_PATH) -> li
             next_page=next_meta,
             markdown=md,
             doc_routes=doc_routes,
+            ko_markdown=ko_md,
+            ko_source_path=ko_path,
         )
         dest = output_docs_dir / page["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
