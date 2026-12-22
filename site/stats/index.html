@@ -43,18 +43,19 @@
         <label for="metric" data-text="source">Distribution source</label>
         <select id="metric">
           <option value="all" data-text="allChannels">All channels (Compare)</option>
-          <option value="core">npm · tag-ontology</option>
-          <option value="ui">npm · @tag-ontology/ui</option>
           <option value="obsidian">Obsidian Community Plugins</option>
           <option value="vscode">VS Code (Marketplace + Open VSX)</option>
+          <option value="core">npm · tag-ontology</option>
+          <option value="ui">npm · @tag-ontology/ui</option>
         </select>
         <a id="source-link" href="https://www.npmjs.com/package/tag-ontology" data-text="sourceLink">View source</a>
       </div>
 
-      <dl class="cards">
+      <dl class="cards" id="stat-cards">
         <div><dt id="label-stat-1" data-text="total">All-time counter</dt><dd id="stat-total">—</dd></div>
         <div><dt id="label-stat-2" data-text="recent">Last 7 days</dt><dd id="stat-recent">—</dd></div>
         <div><dt id="label-stat-3" data-text="lastMonth">Last 30 days</dt><dd id="stat-month">—</dd></div>
+        <div id="card-stat-4" hidden><dt id="label-stat-4" data-text="cardUiRecent">@tag-ontology/ui · Last 7 days</dt><dd id="stat-fourth">—</dd></div>
       </dl>
 
       <div class="chart-controls">
@@ -77,9 +78,10 @@
       <div class="chart-card">
         <div class="chart-heading"><h2 id="chart-title" data-text="downloadChange">Download change</h2><p id="chart-note"></p></div>
         <div class="chart-legend" id="chart-legend" role="group" aria-label="Toggle channels" data-label="toggleSeries" hidden>
-          <button type="button" class="legend-chip" data-series="npm" aria-pressed="true" style="--series-color: var(--series-npm)"><span class="legend-dot" aria-hidden="true"></span><span data-text="seriesNpm">npm (core + ui)</span></button>
           <button type="button" class="legend-chip" data-series="obsidian" aria-pressed="true" style="--series-color: var(--series-obsidian)"><span class="legend-dot" aria-hidden="true"></span><span>Obsidian</span></button>
           <button type="button" class="legend-chip" data-series="vscode" aria-pressed="true" style="--series-color: var(--series-vscode)"><span class="legend-dot" aria-hidden="true"></span><span>VS Code</span></button>
+          <button type="button" class="legend-chip" data-series="core" aria-pressed="true" style="--series-color: var(--series-core)"><span class="legend-dot" aria-hidden="true"></span><span>npm · tag-ontology</span></button>
+          <button type="button" class="legend-chip" data-series="ui" aria-pressed="true" style="--series-color: var(--series-ui)"><span class="legend-dot" aria-hidden="true"></span><span>npm · @tag-ontology/ui</span></button>
         </div>
         <div class="chart-plot" id="chart-plot">
           <canvas id="chart" role="img" aria-labelledby="chart-title" aria-describedby="chart-note chart-help" tabindex="0"></canvas>
@@ -109,9 +111,9 @@
       <h2 id="method-title" data-text="statsMethodTitle">How to read these numbers</h2>
       <p data-text="statsMethodIntro">The dashboard shows activity reported by each distribution source. Download counts can include updates or automated requests, while the Marketplace has its own install counter. The dashboard keeps these metrics separate.</p>
       <dl class="source-methods">
-        <div><dt>npm</dt><dd><p data-text="methodNpm">npm publishes a daily count for each package. Its cumulative graph adds reported downloads within the selected range. Package downloads can include CI, mirrors, and automated scans.</p><a href="https://github.com/npm/registry/blob/main/docs/download-counts.md" data-text="sourceMethodLink">Data source</a></dd></div>
         <div><dt>Obsidian</dt><dd><p data-text="methodObsidian">Obsidian publishes a cumulative plugin count. Obsidian Plugin Download Stats reconstructs previous readings from the stats file’s Git history.</p><a href="https://github.com/yulei-chen/obsidian-plugin-download-stats" data-text="sourceMethodLink">Data source</a></dd></div>
         <div><dt>VS Code (Marketplace + Open VSX)</dt><dd><p data-text="methodVscode">Combines the VS Marketplace public install counter with Open VSX’s 52-week daily download analytics API (which includes extension updates).</p><a href="https://marketplace.visualstudio.com/items?itemName=namhyeonko.tag-ontology">VS Marketplace</a> · <a href="https://open-vsx.org/api/namhyeonko/tag-ontology/analytics/downloads">Open VSX Analytics</a></dd></div>
+        <div><dt>npm</dt><dd><p data-text="methodNpm">npm publishes a daily count for each package. Its cumulative graph adds reported downloads within the selected range. Package downloads can include CI, mirrors, and automated scans.</p><a href="https://github.com/npm/registry/blob/main/docs/download-counts.md" data-text="sourceMethodLink">Data source</a></dd></div>
       </dl>
       <h3 data-text="updateTitle">Updates and gaps</h3>
       <p data-text="updateCopy">The GitHub workflow is scheduled for 11:23 UTC daily. The graph leaves gaps when a reading is unavailable. Weekly totals require a complete seven-day window, and a reported zero is displayed as zero.</p>

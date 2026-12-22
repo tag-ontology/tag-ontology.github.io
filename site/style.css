@@ -14,9 +14,10 @@
   --accent-soft: rgba(164, 124, 244, 0.14);
   --teal: #7ad7cb;
   --amber: #e6c27a;
-  --series-npm: #bc9af9;
   --series-obsidian: #6ee7d8;
   --series-vscode: #f2c672;
+  --series-core: #bc9af9;
+  --series-ui: #f29ec8;
   --bar: #9b72f2;
   --negative: #f1a4bd;
   --active: #5a3c92;
@@ -215,6 +216,7 @@ h3 { font-size: 1rem; font-weight: 650; letter-spacing: -.012em; }
 .source a { font-size: .88rem; }
 select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; max-width: 100%; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.cards.cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cards > div, .chart-card, .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .cards > div { padding: 14px 16px; }
 .cards dt { font-size: .84rem; color: var(--muted); }
@@ -363,6 +365,7 @@ footer {
   nav { gap: 8px 12px; }
   .nav-links { gap: 4px; font-size: .82rem; }
   .nav-links a { padding: 4px 7px; }
+  .cards.cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards > div { padding: 10px; }
   .cards dt { font-size: .78rem; }
 }

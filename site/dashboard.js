@@ -1,15 +1,16 @@
 "use strict";
 
 const sources = {
-  core: ["tag-ontology", "https://api.npmjs.org/downloads/range/last-month/tag-ontology"],
-  ui: ["@tag-ontology/ui", "https://api.npmjs.org/downloads/range/last-month/@tag-ontology%2Fui"],
   obsidian: ["Obsidian", "https://yulei-chen.github.io/obsidian-plugin-download-stats/#tag-ontology"],
   vscode: ["VS Code (Marketplace + Open VSX)", "https://open-vsx.org/extension/namhyeonko/tag-ontology"],
+  core: ["npm · tag-ontology", "https://api.npmjs.org/downloads/range/last-month/tag-ontology"],
+  ui: ["npm · @tag-ontology/ui", "https://api.npmjs.org/downloads/range/last-month/@tag-ontology%2Fui"],
 };
 const compareSeries = [
-  { id: "npm", colorVar: "--series-npm", labelKey: "seriesNpm" },
   { id: "obsidian", colorVar: "--series-obsidian", label: "Obsidian" },
   { id: "vscode", colorVar: "--series-vscode", label: "VS Code" },
+  { id: "core", colorVar: "--series-core", label: "npm · tag-ontology" },
+  { id: "ui", colorVar: "--series-ui", label: "npm · @tag-ontology/ui" },
 ];
 const byId = (id) => document.getElementById(id);
 const canvas = byId("chart");
@@ -33,7 +34,7 @@ let selected = -1;
 let points = [];
 let multiSeries = [];
 let isCompare = false;
-const visibleSeries = { npm: true, obsidian: true, vscode: true };
+const visibleSeries = { obsidian: true, vscode: true, core: true, ui: true };
 let plot = { left: 0, step: 0 };
 
 function updateFormatters() {
@@ -282,27 +283,30 @@ function renderCompareChart() {
   isCompare = true;
   legend.hidden = false;
   byId("source-link").hidden = true;
+  byId("stat-cards").classList.add("cards-4");
+  byId("card-stat-4").hidden = false;
 
-  const core = data.metrics.core;
-  const ui = data.metrics.ui;
   const obs = data.metrics.obsidian;
   const vsc = data.metrics.vscode;
+  const core = data.metrics.core;
+  const ui = data.metrics.ui;
 
-  const npmDaily = globalThis.combineDaily(core.daily, ui.daily);
-  const npmWeek = core.weeks[0] != null && ui.weeks[0] != null ? core.weeks[0] + ui.weeks[0] : null;
-
-  byId("label-stat-1").textContent = message("cardNpmRecent");
-  byId("label-stat-2").textContent = message("cardObsidianTotal");
-  byId("label-stat-3").textContent = message("cardVscodeTotal");
-  byId("stat-total").textContent = formatted(npmWeek);
-  byId("stat-recent").textContent = formatted(obs.total);
-  byId("stat-month").textContent = formatted(vsc.total);
+  byId("label-stat-1").textContent = message("cardObsidianTotal");
+  byId("label-stat-2").textContent = message("cardVscodeTotal");
+  byId("label-stat-3").textContent = message("cardCoreRecent");
+  byId("label-stat-4").textContent = message("cardUiRecent");
+  byId("stat-total").textContent = formatted(obs.total);
+  byId("stat-recent").textContent = formatted(vsc.total);
+  byId("stat-month").textContent = formatted(core.weeks[0]);
+  byId("stat-fourth").textContent = formatted(ui.weeks[0]);
 
   const end = cumulative ? relativeDay(1) : data.date;
-  const npmReadings = cumulative ? globalThis.periodCumulative(npmDaily, data.date, duration) : npmDaily;
-  const obsReadings = cumulative ? obs.cumulative : obs.daily;
-  const vscReadings = cumulative ? vsc.cumulative : vsc.daily;
-  const readingMap = { npm: npmReadings, obsidian: obsReadings, vscode: vscReadings };
+  const readingMap = {
+    obsidian: cumulative ? obs.cumulative : obs.daily,
+    vscode: cumulative ? vsc.cumulative : vsc.daily,
+    core: cumulative ? globalThis.periodCumulative(core.daily, data.date, duration) : core.daily,
+    ui: cumulative ? globalThis.periodCumulative(ui.daily, data.date, duration) : ui.daily,
+  };
 
   multiSeries = compareSeries.map((spec) => ({
     ...spec,
@@ -333,6 +337,8 @@ function renderChart() {
   isCompare = false;
   legend.hidden = true;
   byId("source-link").hidden = false;
+  byId("stat-cards").classList.remove("cards-4");
+  byId("card-stat-4").hidden = true;
 
   byId("label-stat-1").textContent = message("total");
   byId("label-stat-2").textContent = message("recent");
