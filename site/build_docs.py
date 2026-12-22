@@ -516,7 +516,7 @@ def render_doc_page(
   <script src="{depth_to_root}locales.js" defer></script>
   <script src="{depth_to_root}locale-ui.js" defer></script>
 </head>
-<body>
+<body class="docs-page">
   <header class="top">
     <nav class="wrap" aria-label="Main navigation" data-label="nav">
       <a class="wordmark" href="{depth_to_root}" data-local-link>

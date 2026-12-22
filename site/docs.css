@@ -1,21 +1,32 @@
-/* Unified Documentation Shell */
+/* Unified Documentation Shell
+ * Proportions follow standard 3-column docs layouts:
+ * VitePress (--vp-layout-max-width: 1440px, sidebar 272px, aside 224-256px),
+ * Tailwind/Mintlify (max-w-8xl: 90rem / 1440px, sidebar w-64..72, TOC w-56..64),
+ * Astro Starlight (content 45-50rem / 720-800px).
+ */
+body.docs-page .wrap {
+  width: min(1440px, calc(100% - 64px));
+}
+
 .docs-layout {
   display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
-  gap: clamp(28px, 4.5vw, 52px);
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
   padding-top: 32px;
   align-items: start;
 }
 .docs-layout-3col {
-  grid-template-columns: 236px minmax(0, 1fr) 204px;
-  gap: clamp(24px, 3.2vw, 44px);
+  grid-template-columns: 264px minmax(0, 1fr) 232px;
+  gap: clamp(28px, 3.2vw, 56px);
 }
 
 .docs-sidebar {
   position: sticky;
   top: 84px;
-  padding-right: 16px;
+  padding-right: 18px;
   border-right: 1px solid var(--line);
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
 }
 .docs-group + .docs-group {
   margin-top: 22px;
@@ -63,6 +74,12 @@
 .docs-main {
   min-width: 0;
 }
+.docs-layout:not(.docs-layout-3col) .docs-main {
+  max-width: 62rem;
+}
+.docs-layout:not(.docs-layout-3col) .docs-main.docs-prose {
+  max-width: 52rem;
+}
 .docs-hero {
   padding-bottom: 24px;
   border-bottom: 1px solid var(--line);
@@ -80,7 +97,7 @@
 }
 .docs-hero p {
   margin-top: 10px;
-  max-width: 64ch;
+  max-width: 74ch;
   color: var(--muted);
   word-break: keep-all;
 }
@@ -107,7 +124,7 @@
 }
 .docs-section > p {
   margin-top: 8px;
-  max-width: 66ch;
+  max-width: 74ch;
   color: var(--muted);
   word-break: keep-all;
 }
@@ -213,12 +230,12 @@
   color: var(--text);
   font-size: .96rem;
   line-height: 1.65;
-  max-width: 68ch;
+  max-width: 76ch;
   word-break: keep-all;
 }
 .docs-prose .docs-section p {
   margin-top: 12px;
-  max-width: 68ch;
+  max-width: 76ch;
   color: var(--muted);
   line-height: 1.72;
   word-break: keep-all;
@@ -258,7 +275,7 @@
   padding-left: 20px;
   display: grid;
   gap: 8px;
-  max-width: 68ch;
+  max-width: 76ch;
   color: var(--muted);
   line-height: 1.68;
   word-break: keep-all;
@@ -344,6 +361,9 @@
 }
 .docs-source-meta a:hover { color: var(--accent); }
 
+.docs-hero .docs-lang-note {
+  max-width: none;
+}
 .docs-lang-note {
   margin-top: 14px;
   padding: 9px 13px;
@@ -388,7 +408,7 @@ html[lang="en"] .docs-lang-note {
   margin-top: 12px;
   color: var(--muted);
   line-height: 1.72;
-  max-width: 72ch;
+  max-width: 78ch;
 }
 .docs-content ul,
 .docs-content ol {
@@ -398,7 +418,7 @@ html[lang="en"] .docs-lang-note {
   gap: 6px;
   color: var(--muted);
   line-height: 1.66;
-  max-width: 72ch;
+  max-width: 78ch;
 }
 .docs-content li > ul,
 .docs-content li > ol {
@@ -530,22 +550,27 @@ html[lang="en"] .docs-lang-note {
   color: var(--text);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .docs-layout-3col {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 248px minmax(0, 1fr);
   }
   .docs-toc {
     display: none;
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
+  body.docs-page .wrap {
+    width: calc(100% - 40px);
+  }
   .docs-layout {
     grid-template-columns: 1fr;
     gap: 24px;
   }
   .docs-sidebar {
     position: static;
+    max-height: none;
+    overflow: visible;
     border-right: 0;
     border-bottom: 1px solid var(--line);
     padding: 0 0 18px;
@@ -555,6 +580,12 @@ html[lang="en"] .docs-lang-note {
   }
   .docs-group + .docs-group { margin-top: 0; }
   .code-pair { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  body.docs-page .wrap {
+    width: calc(100% - 28px);
+  }
 }
 
 @media (max-width: 600px) {
