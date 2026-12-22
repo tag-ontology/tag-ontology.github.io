@@ -2,8 +2,10 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
+import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 from urllib.request import Request, urlopen
 
@@ -178,14 +180,32 @@ def refresh(state, today):
     return metrics
 
 
+def stamp_asset_urls(output: Path, asset_names: tuple[str, ...]) -> None:
+    """Append content-hash query strings to CSS/JS references so browsers never serve stale pairs."""
+    hashes = {
+        name: hashlib.sha256((output / name).read_bytes()).hexdigest()[:8]
+        for name in asset_names
+        if (output / name).is_file()
+    }
+    if not hashes:
+        return
+    pattern = re.compile(
+        r'((?:href|src)="(?:(?:\.\./)*))(' + "|".join(re.escape(n) for n in hashes) + r')"'
+    )
+    for html_file in output.rglob("*.html"):
+        text = html_file.read_text(encoding="utf-8")
+        updated = pattern.sub(lambda m: f'{m.group(1)}{m.group(2)}?v={hashes[m.group(2)]}"', text)
+        if updated != text:
+            html_file.write_text(updated, encoding="utf-8")
+
+
 def build_site(output, data):
     stats = output / "stats"
     docs = output / "docs"
     assets = output / "assets"
     for directory in (stats, docs, assets):
         directory.mkdir(parents=True, exist_ok=True)
-    for name in (
-        "index.html",
+    versioned_assets = (
         "style.css",
         "landing.css",
         "landing.js",
@@ -194,7 +214,8 @@ def build_site(output, data):
         "chart-data.js",
         "locales.js",
         "locale-ui.js",
-    ):
+    )
+    for name in ("index.html", *versioned_assets):
         shutil.copyfile(ROOT / name, output / name)
     for asset in (ROOT / "assets").iterdir():
         if asset.is_file():
@@ -207,6 +228,7 @@ def build_site(output, data):
     build_docs(docs)
     shutil.copyfile(ROOT / "stats" / "index.html", stats / "index.html")
     (stats / "metrics.js").write_text(f"globalThis.ontologyMetrics = {json.dumps(data)};\n", encoding="utf-8")
+    stamp_asset_urls(output, versioned_assets)
 
 
 def main():

@@ -13,7 +13,8 @@
   });
 
   globalThis.siteMessage = (key, variables = {}) => {
-    const text = locales[root.lang].messages[key] ?? locales.en.messages[key];
+    const text = locales[root.lang]?.messages?.[key] ?? locales.en?.messages?.[key];
+    if (typeof text !== "string") return null;
     return text.replace(/\{(\w+)\}/g, (placeholder, name) => variables[name] ?? placeholder);
   };
 
@@ -25,18 +26,26 @@
 
   function setLanguage(code) {
     root.lang = Object.hasOwn(locales, code) ? code : "en";
-    if (root.dataset.title) document.title = globalThis.siteMessage(root.dataset.title);
+    if (root.dataset.title) {
+      const title = globalThis.siteMessage(root.dataset.title);
+      if (title !== null) document.title = title;
+    }
     if (root.dataset.description) {
-      document.querySelector('meta[name="description"]').content = globalThis.siteMessage(root.dataset.description);
+      const desc = globalThis.siteMessage(root.dataset.description);
+      const meta = document.querySelector('meta[name="description"]');
+      if (desc !== null && meta) meta.content = desc;
     }
     document.querySelectorAll("[data-text]").forEach((element) => {
-      element.textContent = globalThis.siteMessage(element.dataset.text);
+      const value = globalThis.siteMessage(element.dataset.text);
+      if (value !== null) element.textContent = value;
     });
     document.querySelectorAll("[data-label]").forEach((element) => {
-      element.setAttribute("aria-label", globalThis.siteMessage(element.dataset.label));
+      const value = globalThis.siteMessage(element.dataset.label);
+      if (value !== null) element.setAttribute("aria-label", value);
     });
     document.querySelectorAll("[data-alt]").forEach((element) => {
-      element.setAttribute("alt", globalThis.siteMessage(element.dataset.alt));
+      const value = globalThis.siteMessage(element.dataset.alt);
+      if (value !== null) element.setAttribute("alt", value);
     });
     const date = new Intl.DateTimeFormat(root.lang, { dateStyle: "medium", timeZone: "UTC" });
     document.querySelectorAll("time[data-local-date]").forEach((element) => {

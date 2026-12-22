@@ -140,6 +140,8 @@ class MetricsTest(unittest.TestCase):
             self.assertTrue((output / "assets/obsidian-graph.png").is_file())
             self.assertTrue((output / "assets/vscode-graph.png").is_file())
             self.assertTrue((output / "docs/obsidian/usage/index.html").is_file())
+            self.assertRegex(landing, r'src="locales\.js\?v=[0-9a-f]{8}"')
+            self.assertRegex(docs, r'href="\.\./docs\.css\?v=[0-9a-f]{8}"')
             self.assertTrue((output / "docs/vscode/reference/index.html").is_file())
             self.assertTrue((output / "docs/core/cli/index.html").is_file())
             self.assertTrue((output / "docs/tow/methodology/index.html").is_file())
