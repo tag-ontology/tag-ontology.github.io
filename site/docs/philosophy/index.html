@@ -28,7 +28,7 @@
     </nav>
   </header>
 
-  <main class="wrap docs-layout">
+  <main class="wrap docs-layout docs-layout-3col">
     <aside class="docs-sidebar" aria-label="Documentation navigation">
       <div class="docs-group">
         <div class="docs-group-title" data-text="docsSideOverview">Overview</div>
@@ -59,6 +59,10 @@
       <header class="docs-hero">
         <span class="docs-eyebrow" data-text="docsNavPhilosophy">Philosophy</span>
         <h1 data-text="philH1">Index the map, not the text</h1>
+        <div class="docs-source-meta">
+          <code>tag-ontology/docs/philosophy.md</code>
+          <a href="https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md" data-text="philGithubSource">View Markdown on GitHub ↗</a>
+        </div>
         <p class="docs-callout" data-text="philCoreIdea">Instead of chunking and embedding document bodies, index only the map (concept tags, aliases, descriptions, and their hierarchy) so both humans and AI agents can explore original documents intact.</p>
       </header>
 
@@ -127,11 +131,27 @@
         </ol>
       </section>
 
-      <div class="docs-page-footer">
-        <a href="../" data-local-link data-text="philBackToDocs">← Back to Docs overview</a>
-        <a href="https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md" data-text="philGithubSource">View Markdown on GitHub ↗</a>
-      </div>
+      <nav class="docs-pager" aria-label="Pagination">
+        <a class="docs-pager-link" href="../" data-local-link>
+          <span class="docs-pager-dir" data-text="docsPrev">← Previous</span>
+          <strong data-text="docsNavDictionary">Tag dictionary</strong>
+        </a>
+        <a class="docs-pager-link docs-pager-next" href="../obsidian/installation/" data-local-link>
+          <span class="docs-pager-dir" data-text="docsNext">Next →</span>
+          <strong data-text="docsPageObsidianInstall">Installation</strong>
+        </a>
+      </nav>
     </article>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="docs-toc-title" data-text="docsOnThisPage">On this page</div>
+      <ul>
+        <li class="toc-l2"><a href="#phil-s1" data-text="philS1Title">1. The problem: RAG retrieves fragments, not structure</a></li>
+        <li class="toc-l2"><a href="#phil-s2" data-text="philS2Title">2. The principle: a textbook’s index and table of contents</a></li>
+        <li class="toc-l2"><a href="#phil-s3" data-text="philS3Title">3. One shared map for humans and AI agents</a></li>
+        <li class="toc-l2"><a href="#phil-s4" data-text="philS4Title">4. Five principles</a></li>
+      </ul>
+    </aside>
   </main>
 
   <footer class="wrap">
@@ -141,9 +161,10 @@
       <span class="footer-meta" data-text="footerLicense">Apache-2.0 · Open Source</span>
     </div>
     <div class="footer-links">
-      <a href="../../" data-local-link>Home</a>
+      <a href="../../" data-local-link data-text="homeLink">Home</a>
       <a href="../" data-local-link data-text="docsLink">Docs</a>
-      <a href="https://github.com/NamhyeonKo/tag-ontology">GitHub</a>
+      <a href="../../stats/" data-local-link data-text="statsLink">Stats</a>
+      <a href="https://github.com/tag-ontology/">GitHub</a>
     </div>
   </footer>
 </body>

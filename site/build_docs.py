@@ -678,9 +678,10 @@ def render_doc_page(
       <span class="footer-meta" data-text="footerLicense">Apache-2.0 · Open Source</span>
     </div>
     <div class="footer-links">
-      <a href="{depth_to_root}" data-local-link>Home</a>
+      <a href="{depth_to_root}" data-local-link data-text="homeLink">Home</a>
       <a href="{depth_to_docs}" data-local-link data-text="docsLink">Docs</a>
-      <a href="https://github.com/{owner}/{repo}">{escape(repo)}</a>
+      <a href="{depth_to_root}stats/" data-local-link data-text="statsLink">Stats</a>
+      <a href="https://github.com/tag-ontology/">GitHub</a>
     </div>
   </footer>
 </body>

@@ -14,6 +14,7 @@ globalThis.siteLocales = {
       nav: "Main navigation",
       philosophyLink: "Philosophy",
       toolsLink: "Tools",
+      homeLink: "Home",
       docsLink: "Docs",
       statsLink: "Stats",
       language: "Language",
@@ -129,7 +130,7 @@ globalThis.siteLocales = {
 
       // Docs Preview Strip
       docsPreviewEyebrow: "Documentation",
-      docsPreviewTitle: "Built to grow with the unified docs",
+      docsPreviewTitle: "Unified documentation for all four tools",
       docsPreviewCopy: "Explore the documentation hub for philosophy, dictionary conventions, editor setup, and the CLI contract.",
       docsPreviewCta: "Open docs hub",
       docsCard1Title: "Concepts & Philosophy",
@@ -175,7 +176,7 @@ globalThis.siteLocales = {
       docsNavStats: "Distribution stats",
       docsHeroEyebrow: "Documentation Hub",
       docsHeroTitle: "Tag Ontology Documentation",
-      docsHeroLead: "Unified documentation built directly from the Markdown guides across all four repositories.",
+      docsHeroLead: "Shared concepts, dictionary conventions, and complete guides across all four repositories—with English and Korean documentation in one place.",
       docsGroupObsidian: "Obsidian",
       docsGroupVscode: "VS Code",
       docsGroupCore: "Core & CLI",
@@ -327,6 +328,7 @@ globalThis.siteLocales = {
       nav: "주 메뉴",
       philosophyLink: "철학",
       toolsLink: "도구",
+      homeLink: "홈",
       docsLink: "문서",
       statsLink: "통계",
       language: "언어",
@@ -442,7 +444,7 @@ globalThis.siteLocales = {
 
       // Docs Preview Strip
       docsPreviewEyebrow: "문서 허브",
-      docsPreviewTitle: "통합 문서로 확장되는 시작점",
+      docsPreviewTitle: "네 도구를 하나로 잇는 통합 문서",
       docsPreviewCopy: "철학, 태그 사전 규칙, 도구별 설치법과 CLI 계약까지 하나의 문서 허브에서 이어집니다.",
       docsPreviewCta: "문서 허브 열기",
       docsCard1Title: "철학과 핵심 개념",
@@ -488,7 +490,7 @@ globalThis.siteLocales = {
       docsNavStats: "배포 통계",
       docsHeroEyebrow: "문서 허브",
       docsHeroTitle: "Tag Ontology 문서",
-      docsHeroLead: "네 저장소의 공식 Markdown 문서를 빌드 시 자동 수집해 한곳에서 읽을 수 있는 통합 문서입니다.",
+      docsHeroLead: "네 개 저장소의 설치·사용법·레퍼런스·문제 해결·아키텍처·개발 가이드를 한곳에서 영문과 한국어로 읽을 수 있습니다.",
       docsGroupObsidian: "Obsidian",
       docsGroupVscode: "VS Code",
       docsGroupCore: "Core & CLI",
