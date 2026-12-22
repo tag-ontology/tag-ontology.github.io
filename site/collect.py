@@ -13,6 +13,7 @@ DAY = timedelta(days=1)
 NPM = "https://api.npmjs.org/downloads/range/"
 OBS = "https://yulei-chen.github.io/obsidian-plugin-download-stats/"
 OPEN_VSX = "https://open-vsx.org/api/namhyeonko/tag-ontology"
+OPEN_VSX_ANALYTICS = OPEN_VSX + "/analytics/downloads"
 GALLERY = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery"
 ROOT = Path(__file__).resolve().parent
 
@@ -61,6 +62,22 @@ def group_weeks(daily, today):
     return sums
 
 
+def openvsx_cumulative(payload, today):
+    """Build daily cumulative counts from Open VSX's dense 52-week analytics series (excluding partial today)."""
+    today_iso = today.isoformat()
+    points = sorted(
+        (date.fromisoformat(row["t"]).isoformat(), count(row["count"]))
+        for row in payload["points"]
+        if date.fromisoformat(row["t"]).isoformat() < today_iso
+    )
+    running = 0
+    cumulative = {}
+    for day, value in points:
+        running += value
+        cumulative[day] = running
+    return cumulative
+
+
 def obsidian_counts():
     payload = fetch(OBS + "data/plugins/tag-ontology.json")
     first = date.fromisoformat(payload["startDate"])
@@ -95,6 +112,7 @@ def refresh(state, today):
         "obsidian": obsidian_counts,
         "marketplace": marketplace_installs,
         "openvsx": lambda: count(fetch(OPEN_VSX)["downloadCount"]),
+        "openvsx_history": lambda: openvsx_cumulative(fetch(OPEN_VSX_ANALYTICS), today),
     }
     with ThreadPoolExecutor() as pool:
         sources = dict(zip(tasks, pool.map(attempt, tasks.values())))
@@ -103,16 +121,21 @@ def refresh(state, today):
             sources[key] is not None and sources["registry"] is not None
         ) else None
 
-    if all(sources[key] is None for key in tasks if key != "registry"):
+    if all(sources[key] is None for key in tasks if key not in ("registry", "openvsx_history")):
         raise SystemExit("All metrics sources are unavailable")
 
     metrics = {}
     for key in tasks:
-        if key == "registry":
+        if key in ("registry", "openvsx_history"):
             continue
         source = sources[key]
         readings = state.setdefault(key, {})
-        if key in ("marketplace", "openvsx") and source is not None:
+        if key == "openvsx":
+            if sources["openvsx_history"] is not None:
+                readings.update(sources["openvsx_history"])
+            if source is not None:
+                readings[today.isoformat()] = source
+        elif key == "marketplace" and source is not None:
             readings[today.isoformat()] = source
         elif source is not None:
             readings.update(source)

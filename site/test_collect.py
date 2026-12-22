@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from build_docs import render_markdown, rewrite_url
-from collect import build_site, combine_counters, counter_changes, group_weeks, npm_days
+from collect import build_site, combine_counters, counter_changes, group_weeks, npm_days, openvsx_cumulative
 
 
 class MetricsTest(unittest.TestCase):
@@ -28,6 +28,20 @@ class MetricsTest(unittest.TestCase):
         del daily["2026-12-12"]
         self.assertEqual(group_weeks(daily, date(2026, 12, 21)), [119, None])
 
+
+    def test_openvsx_cumulative_sums_complete_days_and_skips_partial_today(self):
+        payload = {
+            "points": [
+                {"t": "2026-12-08", "count": 0},
+                {"t": "2026-12-09", "count": 108},
+                {"t": "2026-12-10", "count": 41},
+                {"t": "2026-12-11", "count": 5},
+            ]
+        }
+        self.assertEqual(
+            openvsx_cumulative(payload, date(2026, 12, 11)),
+            {"2026-12-08": 0, "2026-12-09": 108, "2026-12-10": 149},
+        )
 
     def test_combine_counters_requires_both_sources_per_day(self):
         self.assertEqual(
