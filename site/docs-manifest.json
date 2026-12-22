@@ -10,6 +10,9 @@
         { "slug": "obsidian/installation", "path": "docs/installation.md", "title": "Installation", "titleKey": "docsPageObsidianInstall" },
         { "slug": "obsidian/usage", "path": "docs/usage.md", "title": "Usage & Features", "titleKey": "docsPageObsidianUsage" },
         { "slug": "obsidian/reference", "path": "docs/reference.md", "title": "Reference", "titleKey": "docsPageObsidianRef" },
+        { "slug": "obsidian/troubleshooting", "path": "docs/troubleshooting.md", "title": "Troubleshooting", "titleKey": "docsPageObsidianTrouble" },
+        { "slug": "obsidian/faq", "path": "docs/faq.md", "title": "FAQ", "titleKey": "docsPageObsidianFaq" },
+        { "slug": "obsidian/architecture", "path": "docs/architecture.md", "title": "Architecture", "titleKey": "docsPageObsidianArch" },
         { "slug": "obsidian/development", "path": "docs/development.md", "title": "Development", "titleKey": "docsPageObsidianDev" }
       ]
     },
@@ -22,6 +25,9 @@
         { "slug": "vscode/installation", "path": "docs/installation.md", "title": "Installation", "titleKey": "docsPageVscodeInstall" },
         { "slug": "vscode/usage", "path": "docs/usage.md", "title": "Usage & Workflows", "titleKey": "docsPageVscodeUsage" },
         { "slug": "vscode/reference", "path": "docs/reference.md", "title": "Reference", "titleKey": "docsPageVscodeRef" },
+        { "slug": "vscode/troubleshooting", "path": "docs/troubleshooting.md", "title": "Troubleshooting", "titleKey": "docsPageVscodeTrouble" },
+        { "slug": "vscode/faq", "path": "docs/faq.md", "title": "FAQ", "titleKey": "docsPageVscodeFaq" },
+        { "slug": "vscode/architecture", "path": "docs/architecture.md", "title": "Architecture", "titleKey": "docsPageVscodeArch" },
         { "slug": "vscode/development", "path": "docs/development.md", "title": "Development", "titleKey": "docsPageVscodeDev" }
       ]
     },
@@ -34,6 +40,9 @@
         { "slug": "core/installation", "path": "docs/installation.md", "title": "Installation", "titleKey": "docsPageCoreInstall" },
         { "slug": "core/usage", "path": "docs/usage.md", "title": "Usage & @tag-ontology/ui", "titleKey": "docsPageCoreUsage" },
         { "slug": "core/reference", "path": "docs/reference.md", "title": "Package Reference", "titleKey": "docsPageCoreRef" },
+        { "slug": "core/troubleshooting", "path": "docs/troubleshooting.md", "title": "Troubleshooting", "titleKey": "docsPageCoreTrouble" },
+        { "slug": "core/faq", "path": "docs/faq.md", "title": "FAQ", "titleKey": "docsPageCoreFaq" },
+        { "slug": "core/architecture", "path": "docs/architecture.md", "title": "Architecture", "titleKey": "docsPageCoreArch" },
         { "slug": "core/development", "path": "docs/development.md", "title": "Development", "titleKey": "docsPageCoreDev" },
         { "slug": "core/cli", "path": "docs/cli.md", "title": "CLI & Dictionary Contract", "titleKey": "docsPageCoreCli" },
         { "slug": "core/decisions", "path": "docs/decisions.md", "title": "Design Decisions", "titleKey": "docsPageCoreDecisions" }
@@ -48,6 +57,9 @@
         { "slug": "tow/installation", "path": "docs/installation.md", "title": "Installation", "titleKey": "docsPageTowInstall" },
         { "slug": "tow/usage", "path": "docs/usage.md", "title": "Usage & Workflows", "titleKey": "docsPageTowUsage" },
         { "slug": "tow/reference", "path": "docs/reference.md", "title": "Skills Reference", "titleKey": "docsPageTowRef" },
+        { "slug": "tow/troubleshooting", "path": "docs/troubleshooting.md", "title": "Troubleshooting", "titleKey": "docsPageTowTrouble" },
+        { "slug": "tow/faq", "path": "docs/faq.md", "title": "FAQ", "titleKey": "docsPageTowFaq" },
+        { "slug": "tow/architecture", "path": "docs/architecture.md", "title": "Architecture", "titleKey": "docsPageTowArch" },
         { "slug": "tow/development", "path": "docs/development.md", "title": "Development", "titleKey": "docsPageTowDev" },
         { "slug": "tow/methodology", "path": "docs/methodology.md", "title": "Vault Conventions & Helper", "titleKey": "docsPageTowMethod" },
         { "slug": "tow/preservation", "path": "docs/preservation.md", "title": "Content Preservation", "titleKey": "docsPageTowPreserve" },
