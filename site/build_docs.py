@@ -443,27 +443,43 @@ def render_sidebar_html(manifest: dict, current_slug: str, depth_to_docs: str) -
             f'<li><a href="{href}" data-local-link{current} data-text="{key}">{escape(fallback)}</a></li>'
         )
     blocks.append(
-        '<div class="docs-group">'
+        '<div class="docs-group docs-group-overview">'
         '<div class="docs-group-title" data-text="docsSideOverview">Overview</div>'
         f'<ul class="docs-nav">{"".join(ov_links)}</ul>'
         "</div>"
     )
 
+    chevron_svg = (
+        '<svg class="docs-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+        '<path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" '
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    )
+
     for group in manifest["groups"]:
         links = []
+        is_active = False
         for page in group["pages"]:
             slug = page["slug"]
             href = f"{depth_to_docs}{slug}/"
-            current = ' aria-current="page"' if current_slug == slug else ""
+            if current_slug == slug:
+                is_active = True
+                current = ' aria-current="page"'
+            else:
+                current = ""
             title_attr = f' data-text="{page["titleKey"]}"' if page.get("titleKey") else ""
             links.append(
                 f'<li><a href="{href}" data-local-link{current}{title_attr}>{escape(page["title"])}</a></li>'
             )
+        cls = "docs-group docs-disclosure is-active" if is_active else "docs-group docs-disclosure"
+        open_attr = " open" if is_active else ""
         blocks.append(
-            '<div class="docs-group">'
-            f'<div class="docs-group-title" data-text="{group["titleKey"]}">{escape(group["id"])}</div>'
-            f'<ul class="docs-nav">{"".join(links)}</ul>'
-            "</div>"
+            f'<details class="{cls}" data-group="{escape(group["id"], quote=True)}"{open_attr}>'
+            '<summary class="docs-group-summary">'
+            f"{chevron_svg}"
+            f'<span data-text="{group["titleKey"]}">{escape(group["id"])}</span>'
+            "</summary>"
+            f'<ul class="docs-nav docs-nav-tree">{"".join(links)}</ul>'
+            "</details>"
         )
     return "\n".join(blocks)
 

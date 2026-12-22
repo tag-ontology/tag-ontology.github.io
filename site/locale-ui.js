@@ -53,4 +53,36 @@
     window.history.replaceState(null, "", localizeUrl(new URL(window.location.href)));
     document.dispatchEvent(new Event("site-language-change"));
   });
+
+  // Retain sidebar disclosure expansion choices across docs pages (outline-views.md)
+  const disclosures = document.querySelectorAll("details.docs-disclosure[data-group]");
+  if (disclosures.length > 0) {
+    const storageKey = "tag-ontology-docs-open-groups";
+    let saved = null;
+    try {
+      const raw = window.sessionStorage.getItem(storageKey);
+      if (raw) saved = JSON.parse(raw);
+    } catch {
+      saved = null;
+    }
+    disclosures.forEach((details) => {
+      const id = details.dataset.group;
+      if (details.classList.contains("is-active")) {
+        details.open = true;
+      } else if (saved && typeof saved[id] === "boolean") {
+        details.open = saved[id];
+      }
+      details.addEventListener("toggle", () => {
+        const state = {};
+        disclosures.forEach((el) => {
+          state[el.dataset.group] = el.open;
+        });
+        try {
+          window.sessionStorage.setItem(storageKey, JSON.stringify(state));
+        } catch {
+          // Ignore storage quota or privacy-mode errors
+        }
+      });
+    });
+  }
 })();

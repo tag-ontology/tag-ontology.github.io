@@ -107,7 +107,7 @@ body.landing-page {
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
@@ -209,7 +209,7 @@ body.landing-page {
   color: var(--teal);
   background: rgba(122, 215, 203, 0.1);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   letter-spacing: 0;
 }
 .tree-row {
@@ -218,7 +218,7 @@ body.landing-page {
   gap: 6px;
   color: var(--muted);
   padding: 2px 5px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   white-space: nowrap;
 }
 .tree-row.indent-1 { padding-left: 16px; }
@@ -260,7 +260,7 @@ body.landing-page {
   color: var(--muted);
   background: rgba(0, 0, 0, 0.34);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
 }
 .cli-out .k { color: var(--accent); }
@@ -279,7 +279,7 @@ body.landing-page {
   color: var(--text);
   background: rgba(164, 124, 244, 0.12);
   border: 1px solid rgba(188, 154, 249, 0.25);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   padding: 5px 8px;
   white-space: nowrap;
   overflow: hidden;
@@ -292,7 +292,7 @@ body.landing-page {
   gap: 7px;
   color: var(--muted);
   padding: 3px 6px;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   background: rgba(255, 255, 255, 0.03);
 }
 .tow-step .num {
@@ -359,7 +359,7 @@ body.landing-page {
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -428,7 +428,7 @@ body.landing-page {
   display: block;
   padding: 5px 8px;
   margin: 2px -8px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   border-left: 2px solid transparent;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
@@ -467,7 +467,7 @@ body.landing-page {
   background: transparent;
   color: var(--muted);
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: .84rem;
   font-weight: 600;
   cursor: pointer;
@@ -537,7 +537,7 @@ body.landing-page {
 }
 .note-preview pre {
   padding: 12px 14px;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.07);
   background: rgba(0, 0, 0, 0.24);
   font-size: .8rem;
@@ -574,7 +574,7 @@ body.landing-page {
 .book-table-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   overflow: auto;
 }
 .book-table {
@@ -623,7 +623,7 @@ body.landing-page {
   align-items: start;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--radius-sm);
   padding: 15px 18px;
 }
 .principle-num {
@@ -658,7 +658,7 @@ body.landing-page {
   padding: clamp(22px, 3.4vw, 34px);
   background: linear-gradient(135deg, rgba(25, 23, 35, 0.92), rgba(16, 15, 22, 0.96));
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
 }
 .spotlight-mirrored {
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
@@ -684,7 +684,7 @@ body.landing-page {
   margin-top: 20px;
 }
 .spotlight-media {
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line-strong);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
@@ -722,7 +722,7 @@ body.landing-page {
   display: flex;
   flex-direction: column;
   padding: 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: var(--surface);
   text-decoration: none;
