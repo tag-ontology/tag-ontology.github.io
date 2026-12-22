@@ -637,11 +637,8 @@ def render_doc_page(
         Tag Ontology
       </a>
       <div class="nav-links">
-        <a href="{depth_to_root}#tools" data-local-link data-text="toolsLink">Tools</a>
-        <a href="{depth_to_root}#philosophy" data-local-link data-text="philosophyLink">Philosophy</a>
         <a href="{depth_to_docs}" data-local-link data-text="docsLink" aria-current="page">Docs</a>
         <a href="{depth_to_root}stats/" data-local-link data-text="statsLink">Stats</a>
-        <a href="https://github.com/tag-ontology/">GitHub</a>
         <select id="language" aria-label="Language" data-label="language">
           <option value="en">English</option>
         </select>
