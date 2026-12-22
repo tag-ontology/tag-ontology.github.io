@@ -10,10 +10,10 @@ Official website, unified documentation hub, and distribution stats dashboard fo
 
 | Repository | Role |
 | --- | --- |
-| [`tag-ontology`](https://github.com/NamhyeonKo/tag-ontology) | Shared core library, CLI, and `@tag-ontology/ui` graph views |
-| [`obsidian-tag-ontology`](https://github.com/NamhyeonKo/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) |
-| [`vscode-tag-ontology`](https://github.com/NamhyeonKo/vscode-tag-ontology) | VS Code / Open VSX extension |
-| [`tag-ontology-wiki`](https://github.com/NamhyeonKo/tag-ontology-wiki) | TOW agent skills for Claude Code, Codex, and Antigravity |
+| [`tag-ontology`](https://github.com/tag-ontology/tag-ontology) | Shared core library, CLI, and `@tag-ontology/ui` graph views |
+| [`obsidian-tag-ontology`](https://github.com/tag-ontology/obsidian-tag-ontology) | Obsidian plugin (desktop & mobile) |
+| [`vscode-tag-ontology`](https://github.com/tag-ontology/vscode-tag-ontology) | VS Code / Open VSX extension |
+| [`tag-ontology-wiki`](https://github.com/tag-ontology/tag-ontology-wiki) | TOW agent skills for Claude Code, Codex, and Antigravity |
 
 ## Local Preview & Tests
 
