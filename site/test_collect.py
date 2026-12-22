@@ -56,7 +56,7 @@ class MetricsTest(unittest.TestCase):
         }
         resolver = lambda u, is_image=False: rewrite_url(
             u,
-            owner="NamhyeonKo",
+            owner="tag-ontology",
             repo="obsidian-tag-ontology",
             branch="main",
             source_path="docs/usage.md",
@@ -65,21 +65,21 @@ class MetricsTest(unittest.TestCase):
             is_image=is_image,
         )
         title, html, toc = render_markdown(
-            "# Guide\n\n## Setup & Usage\n\nSee [install](installation.md), [CLI](https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md), and [README](../README.md).\n",
+            "# Guide\n\n## Setup & Usage\n\nSee [install](installation.md), [CLI](https://github.com/tag-ontology/tag-ontology/blob/main/docs/cli.md), and [README](../README.md).\n",
             resolver,
         )
         self.assertEqual(title, "Guide")
         self.assertEqual(toc, [(2, "setup-usage", "Setup & Usage")])
         self.assertIn('href="../../obsidian/installation/" data-local-link', html)
         self.assertIn('href="../../core/cli/" data-local-link', html)
-        self.assertIn('href="https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/README.md"', html)
+        self.assertIn('href="https://github.com/tag-ontology/obsidian-tag-ontology/blob/main/README.md"', html)
 
     def test_doc_page_renders_optional_korean_translation_and_rewrites_ko_links(self):
         self.assertEqual(localized_doc_path("docs/usage.md", "ko"), "docs/ko/usage.md")
         self.assertIsNone(localized_doc_path("packages/ui/README.md", "ko"))
 
         manifest = {
-            "owner": "NamhyeonKo",
+            "owner": "tag-ontology",
             "groups": [
                 {
                     "id": "vscode",
