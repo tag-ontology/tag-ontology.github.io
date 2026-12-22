@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-title="docsTitle" data-description="docsDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guides, philosophy, dictionary schema, and tool references for the Tag Ontology ecosystem.">
+  <title>Tag Ontology · Documentation</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../locales.js" defer></script>
+  <script src="../locale-ui.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation" data-label="nav">
+      <a class="wordmark" href="../" data-local-link>
+        <img src="../assets/icon.png" alt="" width="26" height="26">
+        Tag Ontology
+      </a>
+      <div class="nav-links">
+        <a href="../#tools" data-local-link data-text="toolsLink">Tools</a>
+        <a href="../#philosophy" data-local-link data-text="philosophyLink">Philosophy</a>
+        <a href="./" data-local-link data-text="docsLink" aria-current="page">Docs</a>
+        <a href="../stats/" data-local-link data-text="statsLink">Stats</a>
+        <a href="https://github.com/NamhyeonKo/tag-ontology">GitHub</a>
+        <select id="language" aria-label="Language" data-label="language">
+          <option value="en">English</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-group">
+        <div class="docs-group-title" data-text="docsSideOverview">Overview</div>
+        <ul class="docs-nav">
+          <li><a href="./" data-local-link aria-current="page" data-text="docsNavDictionary">Tag dictionary</a></li>
+          <li><a href="./philosophy/" data-local-link data-text="docsNavPhilosophy">Philosophy</a></li>
+        </ul>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title" data-text="docsSideTools">Tools</div>
+        <ul class="docs-nav">
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/docs/usage.md"><span data-text="docsNavObsidian">Obsidian plugin</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/vscode-tag-ontology/blob/main/docs/reference.md"><span data-text="docsNavVscode">VS Code extension</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology#readme"><span data-text="docsNavCore">Core &amp; CLI</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology-wiki/blob/main/docs/methodology.md"><span data-text="docsNavTow">TOW agent skills</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title" data-text="docsSideReference">Reference</div>
+        <ul class="docs-nav">
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md"><span data-text="docsNavCliContract">CLI contract</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/decisions.md"><span data-text="docsNavDecisions">Design decisions</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="docs-main">
+      <header class="docs-hero">
+        <span class="docs-eyebrow" data-text="docsHeroEyebrow">Documentation Hub</span>
+        <h1 data-text="docsHeroTitle">Tag Ontology Documentation</h1>
+        <p data-text="docsHeroLead">Shared concepts, dictionary conventions, and setup guides across the four repositories. Read the philosophy directly here or jump to each repository’s guide on GitHub.</p>
+      </header>
+
+      <section id="overview" class="docs-section" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-text="docsSectionOverview">Start with the shared map</h2>
+        <p data-text="docsSectionOverviewCopy">Every tool in the ecosystem reads one plain JSON file—tow/tag-dictionary.json in Obsidian vaults, or .tow/tag-dictionary.json in code repositories.</p>
+
+        <div class="code-pair">
+          <div class="code-card">
+            <div class="code-card-head">
+              <span data-text="docsDictTitle">Minimal tag dictionary</span>
+              <code>tow/tag-dictionary.json</code>
+            </div>
+            <pre><code>{
+  <span class="k">"machine-learning"</span>: {
+    <span class="k">"aliases"</span>: [<span class="s">"ML"</span>],
+    <span class="k">"description"</span>: <span class="s">"Learning from data."</span>,
+    <span class="k">"broader"</span>: []
+  },
+  <span class="k">"dropout"</span>: {
+    <span class="k">"description"</span>: <span class="s">"Reduce overfitting."</span>,
+    <span class="k">"broader"</span>: [<span class="t">"machine-learning"</span>]
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span data-text="docsCliQuickTitle">Verify any vault from the terminal</span>
+              <code>Node.js 22.18+</code>
+            </div>
+            <pre><code><span class="c"># Validate dictionary &amp; tag usage</span>
+npx tag-ontology check --root ./vault --json
+
+<span class="c"># Inspect a concept and matching notes</span>
+npx tag-ontology show dropout --notes --root ./vault
+
+<span class="c"># Safe two-step dictionary update</span>
+npx tag-ontology plan changes.json --root ./vault --json
+npx tag-ontology apply changes.json --base sha256:...</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="docs-section" aria-labelledby="docs-tools-title">
+        <h2 id="docs-tools-title" data-text="docsSectionTools">Guides by tool</h2>
+        <ul class="guide-grid">
+          <li>
+            <a class="guide-card" href="./obsidian/usage/" data-local-link>
+              <span class="guide-card-meta">/docs/obsidian/usage/</span>
+              <h3 data-text="docsNavObsidian">Obsidian plugin</h3>
+              <p data-text="docsObsidianGuideCopy">Six graph modes, visual sidebar editing, mobile gestures, and dictionary check.</p>
+              <span class="guide-card-cta" data-text="docsOpenGuide">Read guide</span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="./vscode/reference/" data-local-link>
+              <span class="guide-card-meta">/docs/vscode/reference/</span>
+              <h3 data-text="docsNavVscode">VS Code extension</h3>
+              <p data-text="docsVscodeGuideCopy">Commands, settings, connected Obsidian vault setup, and lazy-loaded graph views.</p>
+              <span class="guide-card-cta" data-text="docsOpenGuide">Read guide</span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="./core/cli/" data-local-link>
+              <span class="guide-card-meta">/docs/core/cli/</span>
+              <h3 data-text="docsNavCore">Core &amp; CLI</h3>
+              <p data-text="docsCoreGuideCopy">Programmatic Ontology API, vault scanner, @tag-ontology/ui renderers, and CLI commands.</p>
+              <span class="guide-card-cta" data-text="docsOpenGuide">Read guide</span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="./tow/methodology/" data-local-link>
+              <span class="guide-card-meta">/docs/tow/methodology/</span>
+              <h3 data-text="docsNavTow">TOW agent skills</h3>
+              <p data-text="docsTowGuideCopy">12 agent skills for Claude Code, Codex, and Antigravity plus content-preservation rules.</p>
+              <span class="guide-card-cta" data-text="docsOpenGuide">Read guide</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="reference" class="docs-section" aria-labelledby="docs-ref-title">
+        <h2 id="docs-ref-title" data-text="docsSectionReference">Core reference</h2>
+        <ul class="guide-grid">
+          <li>
+            <a class="guide-card" href="./philosophy/" data-local-link>
+              <span class="guide-card-meta">/docs/philosophy/</span>
+              <h3 data-text="docsNavPhilosophy">Philosophy</h3>
+              <p data-text="docsPhilosophyGuideCopy">Why RAG fragments structure, the textbook index principle, and all five design principles.</p>
+              <span class="guide-card-cta" data-text="docsOpenGuide">Read guide</span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="./core/cli/" data-local-link>
+              <span class="guide-card-meta">/docs/core/cli/</span>
+              <h3 data-text="docsNavCliContract">CLI contract</h3>
+              <p data-text="docsCliGuideCopy">Complete command specification (check, scan, usage, show, suggest, subset, plan, apply) and JSON output.</p>
+              <span class="guide-card-cta" data-text="docsOpenGuide">Read guide</span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-card" href="./core/decisions/" data-local-link>
+              <span class="guide-card-meta">/docs/core/decisions/</span>
+              <h3 data-text="docsNavDecisions">Design decisions</h3>
+              <p data-text="docsDecisionsGuideCopy">Architectural decisions, repository boundaries, and trade-offs across the ecosystem.</p>
+              <span class="guide-card-cta" data-text="docsOpenGuide">Read guide</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-brand">
+      <img src="../assets/icon.png" alt="" width="20" height="20">
+      <span>Tag Ontology</span>
+      <span class="footer-meta" data-text="footerLicense">Apache-2.0 · Open Source</span>
+    </div>
+    <div class="footer-links">
+      <a href="../" data-local-link>Home</a>
+      <a href="./philosophy/" data-local-link data-text="docsNavPhilosophy">Philosophy</a>
+      <a href="https://github.com/NamhyeonKo/tag-ontology">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

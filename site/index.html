@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en" data-title="homeTitle" data-description="homeDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Index concept tags, aliases, and descriptions in a shared JSON map so humans and AI agents explore original documents intact.">
+  <meta property="og:title" content="Tag Ontology · Index the map, not the text">
+  <meta property="og:description" content="A shared JSON tag dictionary so humans and AI agents explore original documents intact.">
+  <meta property="og:image" content="https://tag-ontology.github.io/assets/banner.png">
+  <title>Tag Ontology · Index the map, not the text</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="landing.css">
+  <script src="locales.js" defer></script>
+  <script src="locale-ui.js" defer></script>
+  <script src="landing.js" defer></script>
+</head>
+<body class="landing-page">
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation" data-label="nav">
+      <a class="wordmark" href="./" data-local-link>
+        <img src="assets/icon.png" alt="" width="26" height="26">
+        Tag Ontology
+      </a>
+      <div class="nav-links">
+        <a href="#tools" data-text="toolsLink">Tools</a>
+        <a href="#philosophy" data-text="philosophyLink">Philosophy</a>
+        <a href="./docs/" data-local-link data-text="docsLink">Docs</a>
+        <a href="./stats/" data-local-link data-text="statsLink">Stats</a>
+        <a href="https://github.com/NamhyeonKo/tag-ontology">GitHub</a>
+        <select id="language" aria-label="Language" data-label="language">
+          <option value="en">English</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap landing">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" data-text="heroTitle">Index the map, not the text.</h1>
+      <p class="hero-lead" data-text="heroLead">A plain JSON tag dictionary for concept hierarchies, aliases, and descriptions. Keep your Markdown untouched while humans and AI agents explore the exact same map.</p>
+      <div class="hero-actions">
+        <a class="btn btn-soft" href="./docs/" data-local-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span data-text="heroPrimaryCta">Read documentation</span>
+        </a>
+        <a class="btn btn-soft" href="./stats/" data-local-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span data-text="heroStatsCta">View download stats</span>
+        </a>
+        <a class="btn btn-soft" href="https://github.com/NamhyeonKo/tag-ontology">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span data-text="heroGithubCta">GitHub</span>
+        </a>
+      </div>
+
+      <div id="tools" class="surfaces-block">
+        <div class="surfaces-header">
+          <h2 data-text="toolsTitle">Start where you already work</h2>
+          <p data-text="toolsIntro">Every editor plugin, CLI command, and agent skill reads the same tag dictionary and deterministic query engine.</p>
+        </div>
+
+        <ul class="surface-grid">
+          <li class="surface-card">
+            <div class="surface-stage stage-graph" aria-hidden="true">
+              <svg viewBox="0 0 260 156" xmlns="http://www.w3.org/2000/svg">
+                <path class="edge" d="M130 30 L74 74"/>
+                <path class="edge" d="M130 30 L194 68"/>
+                <path class="edge" d="M74 74 L74 118"/>
+                <path class="edge-related" d="M74 118 Q134 134 188 106"/>
+                <circle class="g-node-root" cx="130" cy="30" r="9.5"/>
+                <circle class="g-node" cx="74" cy="74" r="8"/>
+                <circle class="g-node-active" cx="74" cy="118" r="9.5"/>
+                <circle class="g-node-rel" cx="188" cy="106" r="8"/>
+                <circle class="g-node" cx="194" cy="68" r="6.5"/>
+                <text class="label-bright" x="130" y="14" text-anchor="middle">machine-learning</text>
+                <text x="74" y="59" text-anchor="middle">deep-learning</text>
+                <text class="label-bright" x="74" y="142" text-anchor="middle">dropout</text>
+                <text x="188" y="128" text-anchor="middle">overfitting</text>
+                <text x="194" y="53" text-anchor="middle">ai-security</text>
+              </svg>
+            </div>
+            <div class="surface-body">
+              <span class="surface-meta" data-text="obsidianBadge">Desktop &amp; Mobile</span>
+              <h3 data-text="obsidianTitle">Obsidian</h3>
+              <p data-text="obsidianDescription">Visual dictionary editing and six interactive graph modes inside your vault—desktop, iOS, and Android.</p>
+              <div class="surface-actions">
+                <a class="btn btn-soft btn-sm" href="https://community.obsidian.md/plugins/tag-ontology">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-text="obsidianStart">Install plugin</span>
+                </a>
+                <a class="btn btn-soft btn-sm" href="https://github.com/NamhyeonKo/obsidian-tag-ontology">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-text="githubLink">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="surface-card">
+            <div class="surface-stage stage-vscode" aria-hidden="true">
+              <div class="vscode-bar">
+                <span>TAG ONTOLOGY</span>
+                <span class="vscode-pill">Vault linked</span>
+              </div>
+              <div class="tree-row"><span>▾</span><span>machine-learning</span><span class="tree-count">3</span></div>
+              <div class="tree-row indent-1"><span>▾</span><span>deep-learning</span><span class="tree-count">1</span></div>
+              <div class="tree-row indent-2 active"><span>•</span><span>dropout</span><span class="tree-count">1</span></div>
+              <div class="tree-row indent-1"><span>•</span><span>overfitting</span><span class="tree-count">1</span></div>
+              <div class="tree-file">.tow/tag-dictionary.json</div>
+            </div>
+            <div class="surface-body">
+              <span class="surface-meta" data-text="vscodeBadge">VS Code · Cursor · Open VSX</span>
+              <h3 data-text="vscodeTitle">VS Code</h3>
+              <p data-text="vscodeDescription">Explore project documentation and your connected Obsidian vault with six lazy-loaded graph modes.</p>
+              <div class="surface-actions">
+                <a class="btn btn-soft btn-sm" href="https://open-vsx.org/extension/namhyeonko/tag-ontology">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-text="openVsxLink">Open VSX</span>
+                </a>
+                <a class="btn btn-soft btn-sm" href="https://github.com/NamhyeonKo/vscode-tag-ontology">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-text="githubLink">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="surface-card">
+            <div class="surface-stage stage-cli" aria-hidden="true">
+              <div class="cli-cmd"><span class="prompt">$</span> npx tag-ontology show dropout</div>
+              <div class="cli-out">
+                <div><span class="k">broader</span>: [<span class="v">"deep-learning"</span>]</div>
+                <div><span class="k">related</span>: [<span class="v">"overfitting"</span>]</div>
+                <div><span class="k">notes</span>: [<span class="p">"Notes/Dropout.md"</span>]</div>
+              </div>
+            </div>
+            <div class="surface-body">
+              <span class="surface-meta" data-text="coreBadge">npm · Library &amp; CLI</span>
+              <h3 data-text="coreTitle">Core &amp; CLI</h3>
+              <p data-text="coreDescription">Validate dictionaries, scan vaults, run deterministic queries, or embed shared @tag-ontology/ui graphs.</p>
+              <div class="surface-actions">
+                <a class="btn btn-soft btn-sm" href="https://www.npmjs.com/package/tag-ontology">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                  <span data-text="npmLink">npm</span>
+                </a>
+                <a class="btn btn-soft btn-sm" href="https://github.com/NamhyeonKo/tag-ontology">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-text="githubLink">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="surface-card">
+            <div class="surface-stage stage-tow" aria-hidden="true">
+              <div class="tow-prompt"><span>/tow-query</span> reduce overfitting</div>
+              <div class="tow-step"><span class="num">01</span><span>catalog → machine-learning</span></div>
+              <div class="tow-step"><span class="num">02</span><span>match → dropout, overfitting</span></div>
+              <div class="tow-step done"><span class="num">03</span><span>Notes/Dropout.md</span><span class="tag">intact</span></div>
+            </div>
+            <div class="surface-body">
+              <span class="surface-meta" data-text="towBadge">Claude Code · Codex · Antigravity</span>
+              <h3 data-text="towTitle">TOW</h3>
+              <p data-text="towDescription">Agent skills that query concept hierarchies, check candidate descriptions, and open original notes intact.</p>
+              <div class="surface-actions">
+                <a class="btn btn-soft btn-sm" href="https://github.com/NamhyeonKo/tag-ontology-wiki#install-from-github">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-text="towStart">Install TOW</span>
+                </a>
+                <a class="btn btn-soft btn-sm" href="https://github.com/NamhyeonKo/tag-ontology-wiki">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span data-text="githubLink">GitHub</span>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="example" class="section" aria-labelledby="example-title">
+      <div class="section-head">
+        <span class="eyebrow" data-text="exampleEyebrow">One dictionary, two explorers</span>
+        <h2 id="example-title" data-text="exampleTitle">Follow a concept straight to the original note</h2>
+        <p data-text="exampleIntro">Using the real 12-tag sample vault, both a person in Obsidian and an AI agent using TOW start from machine-learning and arrive at the exact same intact Dropout.md.</p>
+      </div>
+
+      <div class="walkthrough-grid">
+        <div class="panel">
+          <div class="panel-bar">
+            <span class="panel-title" data-text="mapPanelTitle">Shared dictionary · tow/tag-dictionary.json</span>
+            <span class="panel-hint" data-text="mapPanelHint">Select a concept to highlight its hierarchy</span>
+          </div>
+          <div class="concept-pills" role="group" aria-label="Concept tags">
+            <button type="button" class="concept-pill" data-concept-btn="machine-learning" aria-pressed="false">machine-learning</button>
+            <button type="button" class="concept-pill" data-concept-btn="deep-learning" aria-pressed="false">deep-learning</button>
+            <button type="button" class="concept-pill" data-concept-btn="dropout" aria-pressed="true">dropout</button>
+            <button type="button" class="concept-pill" data-concept-btn="overfitting" aria-pressed="false">overfitting</button>
+          </div>
+          <pre class="dict-code"><code>{
+<span class="dict-entry" data-concept-block="machine-learning">  <span class="tok-key">"machine-learning"</span>: {
+    <span class="tok-prop">"aliases"</span>: [<span class="tok-str">"ML"</span>],
+    <span class="tok-prop">"description"</span>: <span class="tok-str">"Algorithms that improve at a task by learning from data."</span>,
+    <span class="tok-prop">"broader"</span>: [<span class="tok-tag">"computer-science"</span>]
+  },</span>
+<span class="dict-entry" data-concept-block="deep-learning">  <span class="tok-key">"deep-learning"</span>: {
+    <span class="tok-prop">"aliases"</span>: [<span class="tok-str">"DL"</span>],
+    <span class="tok-prop">"description"</span>: <span class="tok-str">"Machine learning with multi-layer neural networks."</span>,
+    <span class="tok-prop">"broader"</span>: [<span class="tok-tag">"machine-learning"</span>]
+  },</span>
+<span class="dict-entry is-active" data-concept-block="dropout">  <span class="tok-key">"dropout"</span>: {
+    <span class="tok-prop">"description"</span>: <span class="tok-str">"Randomly disabling units during training to reduce overfitting."</span>,
+    <span class="tok-prop">"broader"</span>: [<span class="tok-tag">"deep-learning"</span>],
+    <span class="tok-prop">"related"</span>: [<span class="tok-tag">"overfitting"</span>],
+    <span class="tok-prop">"facet"</span>: <span class="tok-str">"technique"</span>
+  },</span>
+<span class="dict-entry" data-concept-block="overfitting">  <span class="tok-key">"overfitting"</span>: {
+    <span class="tok-prop">"description"</span>: <span class="tok-str">"A model fits its training data too closely and generalizes poorly."</span>,
+    <span class="tok-prop">"broader"</span>: [<span class="tok-tag">"machine-learning"</span>]
+  }</span>
+}</code></pre>
+          <div class="panel-footer">
+            <a href="https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/examples/sample-vault/tow/tag-dictionary.json" data-text="exampleDictLink">View tag-dictionary.json</a>
+            <a href="https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/examples/sample-vault/Notes/Dropout.md" data-text="exampleSource">View Dropout.md on GitHub</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="explorer-tabs" role="tablist" aria-label="Switch explorer view" data-label="explorerTabLabel">
+            <button type="button" class="explorer-tab" id="tab-human" role="tab" aria-selected="true" aria-controls="panel-human" data-explorer="human" data-text="tabHuman">Human · Obsidian / VS Code</button>
+            <button type="button" class="explorer-tab" id="tab-agent" role="tab" aria-selected="false" aria-controls="panel-agent" tabindex="-1" data-explorer="agent" data-text="tabAgent">AI Agent · TOW / CLI</button>
+          </div>
+          <div class="explorer-body">
+            <div id="panel-human" role="tabpanel" aria-labelledby="tab-human" data-explorer-panel="human">
+              <ol class="step-list">
+                <li>
+                  <span class="step-index">1</span>
+                  <div>
+                    <h3 data-text="humanStep1Title">Expand the hierarchy</h3>
+                    <p data-text="humanStep1Body">Open the graph at machine-learning and step down through deep-learning to dropout. The dictionary also shows the related link to overfitting.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-index">2</span>
+                  <div>
+                    <h3 data-text="humanStep2Title">Judge relevance before opening</h3>
+                    <p data-text="humanStep2Body">Read the concept description directly in the sidebar: “Randomly disabling units during training to reduce overfitting.”</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-index">3</span>
+                  <div>
+                    <h3 data-text="humanStep3Title">Read the intact source</h3>
+                    <p data-text="humanStep3Body">Open Notes/Dropout.md untouched—no chunking, no rewriting, and follow [[Overfitting]] if needed.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" data-explorer-panel="agent" hidden>
+              <ol class="step-list">
+                <li>
+                  <span class="step-index">1</span>
+                  <div>
+                    <h3 data-text="agentStep1Title">Inspect the tag catalog</h3>
+                    <p data-text="agentStep1Body">Read tag names, aliases, and broader relations first—the catalog stays compact even as a vault grows.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-index">2</span>
+                  <div>
+                    <h3 data-text="agentStep2Title">Run deterministic roll-up</h3>
+                    <p data-text="agentStep2Body">Querying machine-learning deterministically includes descendant tags (deep-learning, dropout) and returns candidate descriptions only.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-index">3</span>
+                  <div>
+                    <h3 data-text="agentStep3Title">Open only the matching file</h3>
+                    <p data-text="agentStep3Body">The agent confirms dropout matches the question, then reads Notes/Dropout.md in full—with full-text search available as fallback.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="note-preview">
+              <div class="note-preview-bar" data-text="sourceNoteTitle">Matched original · Notes/Dropout.md</div>
+              <pre><code><span class="fm">---
+tags:
+  - dropout
+  - deep-learning
+---</span>
+# Dropout
+
+Dropout randomly zeroes activations during training. See <span class="wl">[[Overfitting]]</span>.</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="section" aria-labelledby="philosophy-title">
+      <div class="editorial-split">
+        <div class="editorial-lead">
+          <span class="eyebrow" data-text="philosophyEyebrow">Why Tag Ontology</span>
+          <h2 id="philosophy-title" data-text="philosophyTitle">Like the index at the back of a textbook</h2>
+          <p data-text="philosophyCopy">Traditional RAG slices documents into chunks and embeds every paragraph—losing document-level structure in the process. Tag Ontology indexes only the map: concept tags, descriptions, and headings. Everything stays plain text, readable and editable by both humans and machines.</p>
+          <a class="btn btn-soft" href="./docs/philosophy/" data-local-link data-text="readPhilosophy">Read full philosophy</a>
+        </div>
+
+        <div>
+          <div class="book-table-wrap">
+            <table class="book-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-text="bookCol">Textbook</th>
+                  <th scope="col" data-text="toCol">Tag Ontology</th>
+                  <th scope="col" data-text="roleCol">Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-text="bookRow1Book">Back-of-book index</td>
+                  <td data-text="bookRow1To">Concept tags + Tag dictionary</td>
+                  <td data-text="bookRow1Role">Maps concepts to notes; broader &amp; related links replace “see also”.</td>
+                </tr>
+                <tr>
+                  <td data-text="bookRow2Book">Table of contents</td>
+                  <td data-text="bookRow2To">Descriptions &amp; headings</td>
+                  <td data-text="bookRow2Role">Judge relevance before opening a full document.</td>
+                </tr>
+                <tr>
+                  <td data-text="bookRow3Book">Pages</td>
+                  <td data-text="bookRow3To">Original Markdown &amp; code</td>
+                  <td data-text="bookRow3Role">Read intact—never chunked, never rewritten.</td>
+                </tr>
+                <tr>
+                  <td data-text="bookRow4Book">Skimming the text</td>
+                  <td data-text="bookRow4To">Full-text search (rg, Obsidian)</td>
+                  <td data-text="bookRow4Role">Always-available fallback for granular details not in the index.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="principles-wrap">
+            <h3 data-text="principlesTitle">Five design principles</h3>
+            <ol class="principles-grid">
+              <li>
+                <span class="principle-num">01</span>
+                <div>
+                  <h4 data-text="p1Title">Leave source documents untouched</h4>
+                  <p data-text="p1Copy">Indexing lives in frontmatter and the dictionary JSON—or in .tow/ overlays when project files should not be edited at all.</p>
+                </div>
+              </li>
+              <li>
+                <span class="principle-num">02</span>
+                <div>
+                  <h4 data-text="p2Title">Deterministic set &amp; hierarchy engine</h4>
+                  <p data-text="p2Copy">Models propose and choose concepts; deterministic code resolves broader roll-ups and boolean queries.</p>
+                </div>
+              </li>
+              <li>
+                <span class="principle-num">03</span>
+                <div>
+                  <h4 data-text="p3Title">Humans own the vocabulary</h4>
+                  <p data-text="p3Copy">AI suggests tags and dictionary edits while humans review and approve them through visual graph tools.</p>
+                </div>
+              </li>
+              <li>
+                <span class="principle-num">04</span>
+                <div>
+                  <h4 data-text="p4Title">Same query, same answer everywhere</h4>
+                  <p data-text="p4Copy">Obsidian, VS Code, the CLI, and TOW run on the shared tag-ontology core so results never diverge.</p>
+                </div>
+              </li>
+              <li>
+                <span class="principle-num">05</span>
+                <div>
+                  <h4 data-text="p5Title">Coexist with full-text search</h4>
+                  <p data-text="p5Copy">The concept map is the primary exploration path; full-text search remains open for granular facts.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visualization" class="section" aria-labelledby="viz-title">
+      <div class="section-head">
+        <span class="eyebrow" data-text="vizEyebrow">Visualization</span>
+        <h2 id="viz-title" data-text="vizTitle">Explore and edit the same concept map visually</h2>
+        <p data-text="vizIntro">Both Obsidian and VS Code run on the shared @tag-ontology/ui engine—six graph modes, depth colors, and visual dictionary editing.</p>
+      </div>
+
+      <div class="spotlight-stack">
+        <article class="spotlight">
+          <div>
+            <span class="eyebrow" data-text="spotlightEyebrow">Obsidian · Desktop &amp; Mobile</span>
+            <h3 data-text="spotlightTitle">Visual vocabulary governance in your vault</h3>
+            <p data-text="spotlightCopy">Managing a tag dictionary shouldn’t feel like editing raw JSON by hand. Obsidian 1.0 pairs a visual dictionary sidebar with six interactive graph views powered by @tag-ontology/ui—fully offline, zero telemetry, in 11 languages.</p>
+            <div class="spotlight-actions">
+              <a class="btn btn-soft" href="https://community.obsidian.md/plugins/tag-ontology">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-text="spotlightCta">Install plugin</span>
+              </a>
+              <a class="btn btn-soft" href="https://github.com/NamhyeonKo/obsidian-tag-ontology">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span data-text="githubLink">GitHub</span>
+              </a>
+            </div>
+          </div>
+          <div class="spotlight-media">
+            <img src="assets/obsidian-graph.png" alt="Tag Ontology graph view and sidebar inside Obsidian" data-alt="obsidianGraphAlt" width="2940" height="1846">
+          </div>
+        </article>
+
+        <article class="spotlight spotlight-mirrored">
+          <div class="spotlight-media">
+            <img src="assets/vscode-graph.png" alt="Tag Ontology sidebar and graph view inside VS Code" data-alt="vscodeVizAlt" width="1853" height="1103">
+          </div>
+
+          <div>
+            <span class="eyebrow" data-text="vscodeVizEyebrow">VS Code · Cursor · Open VSX</span>
+            <h3 data-text="vscodeVizTitle">Project docs and connected vault in one editor</h3>
+            <p data-text="vscodeVizCopy">Browse your project’s .tow/ dictionary without touching Git and connect your Obsidian vault read-only to import concepts—with six lazy-loaded graph modes built on the same @tag-ontology/ui engine.</p>
+            <div class="spotlight-actions">
+              <a class="btn btn-soft" href="https://open-vsx.org/extension/namhyeonko/tag-ontology">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-text="vscodeVizCta">Install on Open VSX</span>
+              </a>
+              <a class="btn btn-soft" href="https://marketplace.visualstudio.com/items?itemName=namhyeonko.tag-ontology">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-text="vscodeStart">VS Marketplace</span>
+              </a>
+              <a class="btn btn-soft" href="https://github.com/NamhyeonKo/vscode-tag-ontology">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span data-text="githubLink">GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="docs-preview-title">
+      <div class="docs-preview-head">
+        <div>
+          <span class="eyebrow" data-text="docsPreviewEyebrow">Documentation</span>
+          <h2 id="docs-preview-title" data-text="docsPreviewTitle">Built to grow with the unified docs</h2>
+          <p data-text="docsPreviewCopy">Explore the documentation hub for philosophy, dictionary conventions, editor setup, and the CLI contract.</p>
+        </div>
+        <a class="btn btn-soft" href="./docs/" data-local-link data-text="docsPreviewCta">Open docs hub</a>
+      </div>
+      <ul class="docs-cards">
+        <li>
+          <a class="docs-card" href="./docs/philosophy/" data-local-link>
+            <span class="docs-card-path">/docs/philosophy/</span>
+            <h3 data-text="docsCard1Title">Concepts &amp; Philosophy</h3>
+            <p data-text="docsCard1Copy">Why indexing the map works, the textbook analogy, and SKOS-style broader/related rules.</p>
+          </a>
+        </li>
+        <li>
+          <a class="docs-card" href="./docs/obsidian/usage/" data-local-link>
+            <span class="docs-card-path">/docs/obsidian/usage/</span>
+            <h3 data-text="docsCard2Title">Editor &amp; Agent Setup</h3>
+            <p data-text="docsCard2Copy">Installation and workflows for Obsidian, VS Code / Open VSX, and TOW skills.</p>
+          </a>
+        </li>
+        <li>
+          <a class="docs-card" href="./docs/core/cli/" data-local-link>
+            <span class="docs-card-path">/docs/core/cli/</span>
+            <h3 data-text="docsCard3Title">CLI &amp; Schema Contract</h3>
+            <p data-text="docsCard3Copy">Commands (check, scan, usage, show, plan, apply), JSON schemas, and exit codes.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="history" class="section" aria-labelledby="history-title">
+      <div class="editorial-split">
+        <div class="editorial-lead">
+          <span class="eyebrow" data-text="historyEyebrow">Milestones</span>
+          <h2 id="history-title" data-text="historyTitle">Project history</h2>
+          <p data-text="historyIntro">How an Obsidian graph plugin grew into a shared concept map across editors, CLI, and AI agents.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time datetime="2026-12-18" data-local-date>Dec 18, 2026</time>
+            <h3 data-text="historyShared">Obsidian 1.0 and shared @tag-ontology/ui</h3>
+            <p data-text="historySharedCopy">Shipped standalone desktop and mobile graphs powered by the same browser graph package used in VS Code.</p>
+            <div class="timeline-links">
+              <a href="https://github.com/NamhyeonKo/obsidian-tag-ontology/releases/tag/1.0.0">Obsidian 1.0.0</a>
+              ·
+              <a href="https://github.com/NamhyeonKo/tag-ontology/releases/tag/tag-ontology-ui-0.1.2">@tag-ontology/ui 0.1.2</a>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-12-09" data-local-date>Dec 9, 2026</time>
+            <h3 data-text="historyCode">Tag Ontology comes to VS Code</h3>
+            <p data-text="historyCodeCopy">Brought the concept graph and sidebar editor to project repositories and connected Obsidian vaults.</p>
+            <div class="timeline-links"><a href="https://github.com/NamhyeonKo/vscode-tag-ontology/releases/tag/0.1.0">VS Code 0.1.0</a></div>
+          </li>
+          <li>
+            <time datetime="2026-12-08" data-local-date>Dec 8, 2026</time>
+            <h3 data-text="historyTow">Canonical tag dictionary for projects</h3>
+            <p data-text="historyTowCopy">TOW standardized where project tags live so AI agents could share the same managed vocabulary.</p>
+            <div class="timeline-links"><a href="https://github.com/NamhyeonKo/tag-ontology-wiki/releases/tag/v0.6.0">TOW 0.6.0</a></div>
+          </li>
+          <li>
+            <time datetime="2026-11-01" data-local-date>Nov 1, 2026</time>
+            <h3 data-text="historyCore">Shared core library published to npm</h3>
+            <p data-text="historyCoreCopy">The TypeScript package established a single deterministic foundation for reading and validating tag dictionaries.</p>
+            <div class="timeline-links"><a href="https://www.npmjs.com/package/tag-ontology/v/0.1.0">tag-ontology 0.1.0</a></div>
+          </li>
+          <li>
+            <time datetime="2026-10-20" data-local-date>Oct 20, 2026</time>
+            <h3 data-text="historyObsidian">First Obsidian plugin release</h3>
+            <p data-text="historyObsidianCopy">A tag dictionary brought a structured hierarchy of concepts into Obsidian’s graph.</p>
+            <div class="timeline-links"><a href="https://github.com/NamhyeonKo/obsidian-tag-ontology/releases/tag/0.1.0">Obsidian 0.1.0</a></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="creator" class="section colophon-section" aria-labelledby="creator-title">
+      <span class="eyebrow" data-text="creatorEyebrow">Maintainer</span>
+      <div class="colophon">
+        <div class="colophon-person">
+          <span class="colophon-monogram" aria-hidden="true">C</span>
+          <div>
+            <h2 id="creator-title">comnu</h2>
+            <span class="colophon-handle">@NamhyeonKo</span>
+          </div>
+        </div>
+        <div class="colophon-body">
+          <p data-text="creatorCopy">I maintain Tag Ontology, its editor plugins, and TOW agent skills. The project explores how a shared human-curated vocabulary helps people and AI agents navigate knowledge while preserving the original writing.</p>
+          <div class="colophon-links">
+            <a class="social-link" href="https://github.com/NamhyeonKo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>GitHub</span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/namhyun-ko">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              <span data-text="linkedinLink">LinkedIn</span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-brand">
+      <img src="assets/icon.png" alt="" width="20" height="20">
+      <span>Tag Ontology</span>
+      <span class="footer-meta" data-text="footerLicense">Apache-2.0 · Open Source</span>
+    </div>
+    <div class="footer-links">
+      <a href="./docs/" data-local-link data-text="docsLink">Docs</a>
+      <a href="./stats/" data-local-link data-text="statsLink">Stats</a>
+      <a href="https://github.com/NamhyeonKo/tag-ontology">Core</a>
+      <a href="https://github.com/NamhyeonKo/obsidian-tag-ontology">Obsidian</a>
+      <a href="https://github.com/NamhyeonKo/vscode-tag-ontology">VS Code</a>
+      <a href="https://github.com/NamhyeonKo/tag-ontology-wiki">TOW</a>
+    </div>
+  </footer>
+</body>
+</html>

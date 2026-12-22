@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-title="philPageTitle" data-description="philPageDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why Tag Ontology indexes the concept map instead of chunking document text, and the five core principles.">
+  <title>Tag Ontology · Philosophy</title>
+  <link rel="icon" type="image/png" href="../../assets/icon.png">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../docs.css">
+  <script src="../../locales.js" defer></script>
+  <script src="../../locale-ui.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation" data-label="nav">
+      <a class="wordmark" href="../../" data-local-link>
+        <img src="../../assets/icon.png" alt="" width="26" height="26">
+        Tag Ontology
+      </a>
+      <div class="nav-links">
+        <a href="../../#tools" data-local-link data-text="toolsLink">Tools</a>
+        <a href="../../#philosophy" data-local-link data-text="philosophyLink">Philosophy</a>
+        <a href="../" data-local-link data-text="docsLink" aria-current="page">Docs</a>
+        <a href="../../stats/" data-local-link data-text="statsLink">Stats</a>
+        <a href="https://github.com/NamhyeonKo/tag-ontology">GitHub</a>
+        <select id="language" aria-label="Language" data-label="language">
+          <option value="en">English</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-group">
+        <div class="docs-group-title" data-text="docsSideOverview">Overview</div>
+        <ul class="docs-nav">
+          <li><a href="../" data-local-link data-text="docsNavDictionary">Tag dictionary</a></li>
+          <li><a href="./" data-local-link aria-current="page" data-text="docsNavPhilosophy">Philosophy</a></li>
+        </ul>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title" data-text="docsSideTools">Tools</div>
+        <ul class="docs-nav">
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/obsidian-tag-ontology/blob/main/docs/usage.md"><span data-text="docsNavObsidian">Obsidian plugin</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/vscode-tag-ontology/blob/main/docs/reference.md"><span data-text="docsNavVscode">VS Code extension</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology#readme"><span data-text="docsNavCore">Core &amp; CLI</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology-wiki/blob/main/docs/methodology.md"><span data-text="docsNavTow">TOW agent skills</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="docs-group">
+        <div class="docs-group-title" data-text="docsSideReference">Reference</div>
+        <ul class="docs-nav">
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/cli.md"><span data-text="docsNavCliContract">CLI contract</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="ext-link" href="https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/decisions.md"><span data-text="docsNavDecisions">Design decisions</span><span class="ext-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="docs-main docs-prose">
+      <header class="docs-hero">
+        <span class="docs-eyebrow" data-text="docsNavPhilosophy">Philosophy</span>
+        <h1 data-text="philH1">Index the map, not the text</h1>
+        <p class="docs-callout" data-text="philCoreIdea">Instead of chunking and embedding document bodies, index only the map (concept tags, aliases, descriptions, and their hierarchy) so both humans and AI agents can explore original documents intact.</p>
+      </header>
+
+      <section class="docs-section" aria-labelledby="phil-s1">
+        <h2 id="phil-s1" data-text="philS1Title">1. The problem: RAG retrieves fragments, not structure</h2>
+        <p data-text="philS1P1">Traditional RAG splits documents into chunks and embeds every paragraph so a vector store can pull similar snippets in one shot. The moment you chunk a document, however, you lose the document-level gist and its relationships to other concepts. Most modern RAG patches—contextual prefixes, parent/child chunks, hierarchical summaries, entity graphs—exist to reconstruct the structure that chunking destroyed.</p>
+        <p data-text="philS1P2">Agentic retrieval moves in the right direction—searching iteratively, refining queries, and opening full files—but still relies on blind similarity search or guessing exact keywords with grep.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="phil-s2">
+        <h2 id="phil-s2" data-text="philS2Title">2. The principle: a textbook’s index and table of contents</h2>
+        <p data-text="philS2P1">People do not memorize every sentence of a textbook. They use the index at the back to find a concept, check the table of contents to see what a section covers, and open the full page only when it matches.</p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col" data-text="bookCol">Textbook</th>
+                <th scope="col" data-text="toCol">Tag Ontology</th>
+                <th scope="col" data-text="roleCol">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-text="bookRow1Book">Back-of-book index</td>
+                <td data-text="bookRow1To">Concept tags + Tag dictionary</td>
+                <td data-text="bookRow1Role">Maps concepts to notes; broader &amp; related links replace “see also”.</td>
+              </tr>
+              <tr>
+                <td data-text="bookRow2Book">Table of contents</td>
+                <td data-text="bookRow2To">Descriptions &amp; headings</td>
+                <td data-text="bookRow2Role">Judge relevance before opening a full document.</td>
+              </tr>
+              <tr>
+                <td data-text="bookRow3Book">Pages</td>
+                <td data-text="bookRow3To">Original Markdown &amp; code</td>
+                <td data-text="bookRow3Role">Read intact—never chunked, never rewritten.</td>
+              </tr>
+              <tr>
+                <td data-text="bookRow4Book">Skimming the text</td>
+                <td data-text="bookRow4To">Full-text search (rg, Obsidian)</td>
+                <td data-text="bookRow4Role">Always-available fallback for granular details not in the index.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-text="philS2P2">Indexing only the map keeps the index small, deterministic, and human-readable text even as a vault or repository grows.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="phil-s3">
+        <h2 id="phil-s3" data-text="philS3Title">3. One shared map for humans and AI agents</h2>
+        <p data-text="philS3P1">The difference between a second brain and RAG is only who builds and reads the index. Because the tag dictionary is a plain JSON file with SKOS-style relations (broader, related, aliases, facet), humans and AI agents share the exact same map:</p>
+        <ul class="docs-bullets">
+          <li data-text="philS3B1">Humans browse, edit, and visually explore concept hierarchies in Obsidian and VS Code.</li>
+          <li data-text="philS3B2">AI agents inspect the tag catalog, run deterministic set and hierarchy queries (including descendant roll-up and AND/OR/NOT), check candidate metadata, and open only the needed source files via TOW.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" aria-labelledby="phil-s4">
+        <h2 id="phil-s4" data-text="philS4Title">4. Five principles</h2>
+        <ol class="docs-principles">
+          <li><strong data-text="p1Title">Leave source documents untouched</strong><span data-text="p1Copy">Indexing lives in frontmatter and the dictionary JSON—or in .tow/ overlays when project files should not be edited at all.</span></li>
+          <li><strong data-text="p2Title">Deterministic set &amp; hierarchy engine</strong><span data-text="p2Copy">Models propose and choose concepts; deterministic code resolves broader roll-ups and boolean queries.</span></li>
+          <li><strong data-text="p3Title">Humans own the vocabulary</strong><span data-text="p3Copy">AI suggests tags and dictionary edits while humans review and approve them through visual graph tools.</span></li>
+          <li><strong data-text="p4Title">Same query, same answer everywhere</strong><span data-text="p4Copy">Obsidian, VS Code, the CLI, and TOW run on the shared tag-ontology core so results never diverge.</span></li>
+          <li><strong data-text="p5Title">Coexist with full-text search</strong><span data-text="p5Copy">The concept map is the primary exploration path; full-text search remains open for granular facts.</span></li>
+        </ol>
+      </section>
+
+      <div class="docs-page-footer">
+        <a href="../" data-local-link data-text="philBackToDocs">← Back to Docs overview</a>
+        <a href="https://github.com/NamhyeonKo/tag-ontology/blob/main/docs/philosophy.md" data-text="philGithubSource">View Markdown on GitHub ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-brand">
+      <img src="../../assets/icon.png" alt="" width="20" height="20">
+      <span>Tag Ontology</span>
+      <span class="footer-meta" data-text="footerLicense">Apache-2.0 · Open Source</span>
+    </div>
+    <div class="footer-links">
+      <a href="../../" data-local-link>Home</a>
+      <a href="../" data-local-link data-text="docsLink">Docs</a>
+      <a href="https://github.com/NamhyeonKo/tag-ontology">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

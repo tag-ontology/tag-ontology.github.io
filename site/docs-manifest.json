@@ -1,0 +1,49 @@
+{
+  "owner": "NamhyeonKo",
+  "groups": [
+    {
+      "id": "obsidian",
+      "titleKey": "docsGroupObsidian",
+      "repo": "obsidian-tag-ontology",
+      "branch": "main",
+      "pages": [
+        { "slug": "obsidian/usage", "path": "docs/usage.md", "title": "Usage & Features", "titleKey": "docsPageObsidianUsage" },
+        { "slug": "obsidian/installation", "path": "docs/installation.md", "title": "Installation & Updating", "titleKey": "docsPageObsidianInstall" },
+        { "slug": "obsidian/development", "path": "docs/development.md", "title": "Development Guide", "titleKey": "docsPageObsidianDev" }
+      ]
+    },
+    {
+      "id": "vscode",
+      "titleKey": "docsGroupVscode",
+      "repo": "vscode-tag-ontology",
+      "branch": "main",
+      "pages": [
+        { "slug": "vscode/reference", "path": "docs/reference.md", "title": "Commands, Settings & Build", "titleKey": "docsPageVscodeRef" }
+      ]
+    },
+    {
+      "id": "core",
+      "titleKey": "docsGroupCore",
+      "repo": "tag-ontology",
+      "branch": "main",
+      "pages": [
+        { "slug": "core/cli", "path": "docs/cli.md", "title": "CLI & Dictionary Contract", "titleKey": "docsPageCoreCli" },
+        { "slug": "core/ui", "path": "packages/ui/README.md", "title": "@tag-ontology/ui Guide", "titleKey": "docsPageCoreUi" },
+        { "slug": "core/decisions", "path": "docs/decisions.md", "title": "Design Decisions", "titleKey": "docsPageCoreDecisions" }
+      ]
+    },
+    {
+      "id": "tow",
+      "titleKey": "docsGroupTow",
+      "repo": "tag-ontology-wiki",
+      "branch": "main",
+      "pages": [
+        { "slug": "tow/installation", "path": "docs/installation.md", "title": "Installation & Setup", "titleKey": "docsPageTowInstall" },
+        { "slug": "tow/methodology", "path": "docs/methodology.md", "title": "Vault Conventions & Helper", "titleKey": "docsPageTowMethod" },
+        { "slug": "tow/preservation", "path": "docs/preservation.md", "title": "Content Preservation", "titleKey": "docsPageTowPreserve" },
+        { "slug": "tow/post-curation", "path": "docs/post-curation.md", "title": "Optional Post-Curation", "titleKey": "docsPageTowPost" },
+        { "slug": "tow/evaluation", "path": "docs/evaluation.md", "title": "Evaluation & Limits", "titleKey": "docsPageTowEval" }
+      ]
+    }
+  ]
+}

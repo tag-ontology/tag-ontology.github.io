@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-title="title" data-description="description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download and install trends across the Tag Ontology ecosystem.">
+  <title>Tag Ontology · Distribution Stats</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../locales.js" defer></script>
+  <script src="../locale-ui.js" defer></script>
+  <script src="../chart-data.js" defer></script>
+  <script src="metrics.js" defer></script>
+  <script src="../dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation" data-label="nav">
+      <a class="wordmark" href="../" data-local-link>
+        <img src="../assets/icon.png" alt="" width="26" height="26">
+        Tag Ontology
+      </a>
+      <div class="nav-links">
+        <a href="../#tools" data-local-link data-text="toolsLink">Tools</a>
+        <a href="../#philosophy" data-local-link data-text="philosophyLink">Philosophy</a>
+        <a href="../docs/" data-local-link data-text="docsLink">Docs</a>
+        <a href="./" data-local-link data-text="statsLink" aria-current="page">Stats</a>
+        <a href="https://github.com/NamhyeonKo/tag-ontology">GitHub</a>
+        <select id="language" aria-label="Language" data-label="language">
+          <option value="en">English</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="stats-title" id="trends">
+      <div class="page-title">
+        <h1 id="stats-title" data-text="distribution">Distribution stats</h1>
+        <p data-text="introduction">Explore downloads and installs across the Tag Ontology ecosystem.</p>
+      </div>
+      <div class="source">
+        <label for="metric" data-text="source">Distribution source</label>
+        <select id="metric">
+          <option value="all" data-text="allChannels">All channels (Compare)</option>
+          <option value="core">npm · tag-ontology</option>
+          <option value="ui">npm · @tag-ontology/ui</option>
+          <option value="obsidian">Obsidian Community Plugins</option>
+          <option value="vscode">VS Code (Marketplace + Open VSX)</option>
+        </select>
+        <a id="source-link" href="https://www.npmjs.com/package/tag-ontology" data-text="sourceLink">View source</a>
+      </div>
+
+      <dl class="cards">
+        <div><dt id="label-stat-1" data-text="total">All-time counter</dt><dd id="stat-total">—</dd></div>
+        <div><dt id="label-stat-2" data-text="recent">Last 7 days</dt><dd id="stat-recent">—</dd></div>
+        <div><dt id="label-stat-3" data-text="lastMonth">Last 30 days</dt><dd id="stat-month">—</dd></div>
+      </dl>
+
+      <div class="chart-controls">
+        <div class="segments" role="group" aria-label="Time grouping" data-label="grouping">
+          <button type="button" data-grouping="daily" data-text="daily" aria-pressed="true">Daily</button>
+          <button type="button" data-grouping="weekly" data-text="weekly" aria-pressed="false">Weekly</button>
+          <button type="button" data-grouping="monthly" data-text="monthly" aria-pressed="false">Monthly</button>
+        </div>
+        <div class="segments" role="group" aria-label="Chart view" data-label="view">
+          <button type="button" data-view="change" data-text="changeView" aria-pressed="true">Change</button>
+          <button type="button" data-view="cumulative" data-text="cumulative" aria-pressed="false">Cumulative</button>
+        </div>
+        <div class="segments" role="group" aria-label="Date range" data-label="range">
+          <button type="button" data-days="7" data-text="days7" aria-pressed="false">7 days</button>
+          <button type="button" data-days="30" data-text="days30" aria-pressed="true">30 days</button>
+          <button type="button" data-days="90" data-text="days90" aria-pressed="false">90 days</button>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-heading"><h2 id="chart-title" data-text="downloadChange">Download change</h2><p id="chart-note"></p></div>
+        <div class="chart-legend" id="chart-legend" role="group" aria-label="Toggle channels" data-label="toggleSeries" hidden>
+          <button type="button" class="legend-chip" data-series="npm" aria-pressed="true" style="--series-color: var(--series-npm)"><span class="legend-dot" aria-hidden="true"></span><span data-text="seriesNpm">npm (core + ui)</span></button>
+          <button type="button" class="legend-chip" data-series="obsidian" aria-pressed="true" style="--series-color: var(--series-obsidian)"><span class="legend-dot" aria-hidden="true"></span><span>Obsidian</span></button>
+          <button type="button" class="legend-chip" data-series="vscode" aria-pressed="true" style="--series-color: var(--series-vscode)"><span class="legend-dot" aria-hidden="true"></span><span>VS Code</span></button>
+        </div>
+        <div class="chart-plot" id="chart-plot">
+          <canvas id="chart" role="img" aria-labelledby="chart-title" aria-describedby="chart-note chart-help" tabindex="0"></canvas>
+          <p id="chart-empty" hidden></p>
+          <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true" hidden>
+            <span id="chart-tooltip-date"></span>
+            <strong id="chart-tooltip-value"></strong>
+            <div class="chart-tooltip-list" id="chart-tooltip-list" hidden></div>
+          </div>
+        </div>
+        <p class="sr-only" id="chart-help" data-text="chartHelp">Use the left and right arrow keys to read chart values.</p>
+        <p class="sr-only" id="chart-status" role="status"></p>
+      </div>
+
+      <div class="table-wrap" tabindex="0" aria-label="Week-over-week comparison" data-label="comparison">
+        <table>
+          <caption><span data-text="comparison">Week-over-week comparison</span><small id="week-dates"></small></caption>
+          <thead><tr><th scope="col" data-text="sourceColumn">Source</th><th scope="col" data-text="recent">Last 7 days</th><th scope="col" data-text="previous">Previous 7 days</th><th scope="col" data-text="change">Change</th><th scope="col" data-text="total">All-time counter</th></tr></thead>
+          <tbody id="weekly"></tbody>
+        </table>
+      </div>
+      <p class="note" data-text="method">Dates use UTC. Period changes use complete days through yesterday. Cumulative counters show the latest reading. A missing reading is shown as a dash. Each source has its own counter.</p>
+      <a class="method-link" href="#methodology" data-text="statsMethodTitle">How to read these numbers</a>
+    </section>
+
+    <section id="methodology" class="methodology" aria-labelledby="method-title">
+      <h2 id="method-title" data-text="statsMethodTitle">How to read these numbers</h2>
+      <p data-text="statsMethodIntro">The dashboard shows activity reported by each distribution source. Download counts can include updates or automated requests, while the Marketplace has its own install counter. The dashboard keeps these metrics separate.</p>
+      <dl class="source-methods">
+        <div><dt>npm</dt><dd><p data-text="methodNpm">npm publishes a daily count for each package. Its cumulative graph adds reported downloads within the selected range. Package downloads can include CI, mirrors, and automated scans.</p><a href="https://github.com/npm/registry/blob/main/docs/download-counts.md" data-text="sourceMethodLink">Data source</a></dd></div>
+        <div><dt>Obsidian</dt><dd><p data-text="methodObsidian">Obsidian publishes a cumulative plugin count. Obsidian Plugin Download Stats reconstructs previous readings from the stats file’s Git history.</p><a href="https://github.com/yulei-chen/obsidian-plugin-download-stats" data-text="sourceMethodLink">Data source</a></dd></div>
+        <div><dt>VS Code (Marketplace + Open VSX)</dt><dd><p data-text="methodVscode">Combines daily snapshots of the VS Marketplace public install counter and Open VSX cumulative downloads (which include extension updates). Daily changes appear once both registries have adjacent recorded days.</p><a href="https://marketplace.visualstudio.com/items?itemName=namhyeonko.tag-ontology">VS Marketplace</a> · <a href="https://open-vsx.org/api/namhyeonko/tag-ontology">Open VSX</a></dd></div>
+      </dl>
+      <h3 data-text="updateTitle">Updates and gaps</h3>
+      <p data-text="updateCopy">The GitHub workflow is scheduled for 11:23 UTC daily. The graph leaves gaps when a reading is unavailable. Weekly totals require a complete seven-day window, and a reported zero is displayed as zero.</p>
+      <a href="../#history" data-local-link data-text="historyOnStats">See project milestones and release notes</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-brand">
+      <img src="../assets/icon.png" alt="" width="20" height="20">
+      <span>Tag Ontology</span>
+      <span class="footer-meta" data-text="footerLicense">Apache-2.0 · Open Source</span>
+    </div>
+    <span id="updated" aria-live="polite"></span>
+  </footer>
+</body>
+</html>
