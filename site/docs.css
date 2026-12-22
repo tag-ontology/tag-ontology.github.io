@@ -1,31 +1,43 @@
-/* Unified Documentation Shell
- * Proportions follow standard 3-column docs layouts:
- * VitePress (--vp-layout-max-width: 1440px, sidebar 272px, aside 224-256px),
- * Tailwind/Mintlify (max-w-8xl: 90rem / 1440px, sidebar w-64..72, TOC w-56..64),
- * Astro Starlight (content 45-50rem / 720-800px).
+/* Unified Documentation Shell — Full-Bleed 3-Column App Shell
+ * Inspired by Cloudflare Docs (Astro Starlight full-width shell) and Docusaurus:
+ * - Edge-to-edge 100% top nav, left sidebar rail (280px), right TOC rail (264px)
+ * - Fluid center track (1fr) with centered wide reading column (up to 960px)
  */
-body.docs-page .wrap {
-  width: min(1440px, calc(100% - 64px));
+body.docs-page .top .wrap,
+body.docs-page footer.wrap {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(16px, 2vw, 32px);
+}
+body.docs-page footer.wrap {
+  margin-top: 0;
+}
+
+body.docs-page main.docs-layout {
+  width: 100%;
+  max-width: none;
+  padding-top: 0;
 }
 
 .docs-layout {
   display: grid;
-  grid-template-columns: 264px minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 64px);
-  padding-top: 32px;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 0;
   align-items: start;
+  min-height: calc(100vh - 61px);
 }
 .docs-layout-3col {
-  grid-template-columns: 264px minmax(0, 1fr) 232px;
-  gap: clamp(28px, 3.2vw, 56px);
+  grid-template-columns: 280px minmax(0, 1fr) 264px;
+  gap: 0;
 }
 
 .docs-sidebar {
   position: sticky;
-  top: 84px;
-  padding-right: 18px;
+  top: 61px;
+  height: calc(100vh - 61px);
+  padding: 28px 18px 40px 22px;
   border-right: 1px solid var(--line);
-  max-height: calc(100vh - 108px);
+  background: rgba(255, 255, 255, 0.012);
   overflow-y: auto;
 }
 .docs-group + .docs-group {
@@ -73,12 +85,16 @@ body.docs-page .wrap {
 
 .docs-main {
   min-width: 0;
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 36px clamp(24px, 4vw, 64px) 64px;
 }
 .docs-layout:not(.docs-layout-3col) .docs-main {
-  max-width: 62rem;
+  max-width: 1040px;
 }
 .docs-layout:not(.docs-layout-3col) .docs-main.docs-prose {
-  max-width: 52rem;
+  max-width: 920px;
 }
 .docs-hero {
   padding-bottom: 24px;
@@ -408,7 +424,7 @@ html[lang="en"] .docs-lang-note {
   margin-top: 12px;
   color: var(--muted);
   line-height: 1.72;
-  max-width: 78ch;
+  max-width: 82ch;
 }
 .docs-content ul,
 .docs-content ol {
@@ -418,7 +434,7 @@ html[lang="en"] .docs-lang-note {
   gap: 6px;
   color: var(--muted);
   line-height: 1.66;
-  max-width: 78ch;
+  max-width: 82ch;
 }
 .docs-content li > ul,
 .docs-content li > ol {
@@ -479,10 +495,10 @@ html[lang="en"] .docs-lang-note {
 /* Right-hand Sticky TOC ("On this page") */
 .docs-toc {
   position: sticky;
-  top: 84px;
-  padding-left: 14px;
+  top: 61px;
+  height: calc(100vh - 61px);
+  padding: 28px 22px 40px 20px;
   border-left: 1px solid var(--line);
-  max-height: calc(100vh - 110px);
   overflow-y: auto;
 }
 .docs-toc-title {
@@ -552,7 +568,7 @@ html[lang="en"] .docs-lang-note {
 
 @media (max-width: 1200px) {
   .docs-layout-3col {
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
   }
   .docs-toc {
     display: none;
@@ -560,37 +576,35 @@ html[lang="en"] .docs-lang-note {
 }
 
 @media (max-width: 900px) {
-  body.docs-page .wrap {
-    width: calc(100% - 40px);
-  }
-  .docs-layout {
+  .docs-layout,
+  .docs-layout-3col {
     grid-template-columns: 1fr;
-    gap: 24px;
+    min-height: 0;
   }
   .docs-sidebar {
     position: static;
-    max-height: none;
+    height: auto;
     overflow: visible;
     border-right: 0;
     border-bottom: 1px solid var(--line);
-    padding: 0 0 18px;
+    padding: 18px 20px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
+  .docs-main {
+    padding: 28px 20px 48px;
+  }
   .docs-group + .docs-group { margin-top: 0; }
   .code-pair { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 640px) {
-  body.docs-page .wrap {
-    width: calc(100% - 28px);
-  }
 }
 
 @media (max-width: 600px) {
   .docs-sidebar,
   .guide-grid {
     grid-template-columns: 1fr;
+  }
+  .docs-main {
+    padding: 24px 16px 40px;
   }
 }
