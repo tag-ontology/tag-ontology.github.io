@@ -6,7 +6,7 @@ globalThis.siteLocales = {
     messages: {
       // Meta & Navigation
       title: "Tag Ontology · Distribution Stats",
-      homeTitle: "Tag Ontology · Index the map, not the text",
+      homeTitle: "Tag Ontology · One index for people and AI to find the right book, not a snippet",
       homeDescription: "Index concept tags, aliases, and descriptions in a shared JSON map so humans and AI agents explore original documents intact.",
       docsTitle: "Tag Ontology · Documentation",
       docsDescription: "Guides, philosophy, dictionary schema, and tool references for the Tag Ontology ecosystem.",
@@ -20,7 +20,7 @@ globalThis.siteLocales = {
       language: "Language",
 
       // Hero
-      heroTitle: "Index the map, not the text.",
+      heroTitle: "One index for people and AI to find the right book, not a snippet.",
       heroLead: "A plain JSON tag dictionary for concept hierarchies, aliases, and descriptions. Keep your Markdown untouched while humans and AI agents explore the exact same map.",
       heroPrimaryCta: "Read documentation",
       heroStatsCta: "View download stats",
@@ -222,7 +222,7 @@ globalThis.siteLocales = {
       docsNext: "Next →",
       philPageTitle: "Tag Ontology · Philosophy",
       philPageDescription: "Why Tag Ontology indexes the concept map instead of chunking document text, and the five core principles.",
-      philH1: "Index the map, not the text",
+      philH1: "One index for people and AI to find the right book, not a snippet",
       philCoreIdea: "Instead of chunking and embedding document bodies, index only the map (concept tags, aliases, descriptions, and their hierarchy) so both humans and AI agents can explore original documents intact.",
       philS1Title: "1. The problem: RAG retrieves fragments, not structure",
       philS1P1: "Traditional RAG splits documents into chunks and embeds every paragraph so a vector store can pull similar snippets in one shot. The moment you chunk a document, however, you lose the document-level gist and its relationships to other concepts. Most modern RAG patches—contextual prefixes, parent/child chunks, hierarchical summaries, entity graphs—exist to reconstruct the structure that chunking destroyed.",
@@ -320,7 +320,7 @@ globalThis.siteLocales = {
     messages: {
       // Meta & Navigation
       title: "Tag Ontology · 배포 통계",
-      homeTitle: "Tag Ontology · 본문이 아니라 지도를 색인하세요",
+      homeTitle: "Tag Ontology · 사람과 AI가 같은 색인으로, 답 조각이 아니라 읽을 책을 찾습니다",
       homeDescription: "개념 태그, 별칭, 설명을 하나의 JSON 지도로 색인해 사람과 AI 에이전트가 원문을 그대로 탐색하도록 돕습니다.",
       docsTitle: "Tag Ontology · 문서",
       docsDescription: "Tag Ontology 생태계의 철학, 태그 사전 규칙, 도구별 설치 및 CLI 문서 허브입니다.",
@@ -334,7 +334,7 @@ globalThis.siteLocales = {
       language: "언어",
 
       // Hero
-      heroTitle: "본문이 아니라 지도를 색인하세요.",
+      heroTitle: "사람과 AI가 같은 색인으로, 답\u00a0조각이 아니라 읽을 책을 찾습니다.",
       heroLead: "개념 계층, 별칭, 설명을 담는 하나의 JSON 태그 사전입니다. Markdown 원문은 그대로 둔 채, 사람과 AI 에이전트가 같은 지도를 따라 문서를 탐색합니다.",
       heroPrimaryCta: "문서 살펴보기",
       heroStatsCta: "다운로드 통계 보기",
@@ -536,7 +536,7 @@ globalThis.siteLocales = {
       docsNext: "다음 문서 →",
       philPageTitle: "Tag Ontology · 철학",
       philPageDescription: "Tag Ontology가 본문 대신 개념 지도를 색인하는 이유와 다섯 가지 설계 원칙입니다.",
-      philH1: "본문이 아니라 지도를 색인합니다",
+      philH1: "사람과 AI가 같은 색인으로, 답 조각이 아니라 읽을 책을 찾습니다",
       philCoreIdea: "문서 본문을 청크로 잘라 임베딩하는 대신 개념 태그·별칭·설명·계층이라는 지도만 색인합니다. 사람과 AI 에이전트가 같은 지도를 따라 원문을 그대로 탐색합니다.",
       philS1Title: "1. 문제: RAG는 조각을 꺼내지만 구조를 잃습니다",
       philS1P1: "기존 RAG는 문서를 청크로 잘라 문단마다 임베딩하고 질문과 비슷한 조각을 한 번에 꺼냅니다. 하지만 청크로 자르는 순간 이 문서가 무엇에 관한 것인지라는 문서 단위의 요지와 개념 간 관계가 사라집니다. Contextual Retrieval, Parent/Child 청크, 커뮤니티 요약, 엔티티 그래프 같은 후속 기법 대부분은 잃어버린 구조를 되살리려는 패치입니다.",
