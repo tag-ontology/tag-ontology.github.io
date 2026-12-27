@@ -27,6 +27,7 @@ export default defineConfig({
     customCss: ['pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css', './src/styles/theme.css'],
     defaultLocale: 'root',
     locales: { root: { label: 'English', lang: 'en' }, ko: { label: '한국어', lang: 'ko' } },
+    routeMiddleware: './src/route-data.ts',
     // Links from before each language had its own address used ?lang=ko.
     head: [{ tag: 'script', content: `if (new URLSearchParams(location.search).get('lang') === 'ko' && !location.pathname.startsWith('${BASE}/ko/')) location.replace(location.pathname.replace('${BASE}/', '${BASE}/ko/') + location.hash);` }],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tag-ontology' }],

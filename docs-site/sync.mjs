@@ -50,8 +50,9 @@ export function convert(markdown, page) {
     .replace(/^ *(`{3,}|~{3,})[\s\S]*?^ *\1[^\n]*$|`[^`\n]+`|(!?)(\[(?:[^\[\]]|\[[^\]]*\])*\]\()([^)\s]+)/gm,
       (match, _fence, bang, label, url) => url ? bang + label + rewriteUrl(url, page, bang === '!') : match)
     // Markdown does not close bold after punctuation when a Korean particle follows, as in **설정(Settings)**을.
-    .replace(/^ *(`{3,}|~{3,})[\s\S]*?^ *\1[^\n]*$|\*\*(?=\S)([^*\n]*[^*\s\p{L}\p{N}])\*\*(?=\p{Script=Hangul})/gmu,
-      (match, _fence, bold) => bold ? `<strong>${bold}</strong>` : match)
+    // Every bold span is matched, left to right, so that a closing ** is never taken for an opening one.
+    .replace(/^ *(`{3,}|~{3,})[\s\S]*?^ *\1[^\n]*$|\*\*(?=\S)([^*\n]+)\*\*(\p{Script=Hangul}?)/gmu,
+      (match, _fence, bold, next) => next && /[^\p{L}\p{N}\s]$/u.test(bold) ? `<strong>${bold}</strong>${next}` : match)
     .trim();
   const plain = text => text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`>]/g, '').replace(/\s+/g, ' ').trim();
   const intro = body.split(/\n\s*\n/).map(plain).find(p => p.length > 40 && /^[\p{L}@]/u.test(p)) ?? '';
