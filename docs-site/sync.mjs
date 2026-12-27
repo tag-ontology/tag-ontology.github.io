@@ -75,10 +75,24 @@ async function source(repo, branch, path) {
     const ref = draft && await git('branch', '--list', draft) ? draft : `origin/${branch}`;
     return await git('ls-tree', '--name-only', ref, path) ? git('show', `${ref}:${path}`) : null;
   }
-  const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`, { signal: AbortSignal.timeout(20_000) });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`${response.status} ${response.url}`);
-  return response.text();
+  return download(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`);
+}
+
+/** GitHub now and then answers a single file with an error, so try again before failing the build. */
+export async function download(url, { get = fetch, wait = 2000, tries = 4 } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    let problem;
+    try {
+      const response = await get(url, { signal: AbortSignal.timeout(20_000) });
+      if (response.ok) return await response.text();
+      if (response.status === 404) return null;
+      problem = new Error(`${response.status} ${url}`);
+    } catch (error) {
+      problem = new Error(`${error.message} ${url}`);
+    }
+    if (attempt === tries) throw problem;
+    await new Promise(resolve => setTimeout(resolve, wait * attempt));
+  }
 }
 
 async function sync() {

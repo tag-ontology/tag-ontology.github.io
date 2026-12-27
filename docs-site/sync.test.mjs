@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { convert, rewriteUrl } from './sync.mjs';
+import { convert, download, rewriteUrl } from './sync.mjs';
 
 const en = { repo: 'tag-ontology', branch: 'main', path: 'docs/usage.md', lang: 'en' };
 const ko = { ...en, path: 'docs/ko/usage.md', lang: 'ko' };
@@ -37,4 +37,11 @@ test('the heading becomes the title and code is left alone', () => {
   assert.match(text, /```md\n\[x\]\(cli\.md\)\n```/);
   assert.match(text, /`\[y\]\(cli\.md\)` \[z\]\(\/docs\/core\/cli\/\) \[`v`\]\(\/docs\/core\/cli\/\)/);
   assert.doesNotMatch(text, /^# /m);
+});
+
+test('a download survives a passing error, and a missing file is not an error', async () => {
+  const answers = list => async () => { const status = list.shift(); if (!status) throw new Error('offline'); return new Response('text', { status }); };
+  assert.equal(await download('u', { get: answers([503, 0, 200]), wait: 0 }), 'text');
+  assert.equal(await download('u', { get: answers([404]), wait: 0 }), null);
+  await assert.rejects(download('u', { get: answers([503, 503]), wait: 0, tries: 2 }), /503 u/);
 });
