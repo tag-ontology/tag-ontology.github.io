@@ -40,11 +40,11 @@
         { "slug": "core/installation", "path": "docs/installation.md", "title": "Installation", "ko": "설치" },
         { "slug": "core/usage", "path": "docs/usage.md", "title": "Usage & @tag-ontology/ui", "ko": "사용법 · @tag-ontology/ui" },
         { "slug": "core/reference", "path": "docs/reference.md", "title": "Package Reference", "ko": "패키지 레퍼런스" },
+        { "slug": "core/cli", "path": "docs/cli.md", "title": "CLI & Dictionary Contract", "ko": "CLI 및 사전 규격" },
         { "slug": "core/troubleshooting", "path": "docs/troubleshooting.md", "title": "Troubleshooting", "ko": "문제 해결" },
         { "slug": "core/faq", "path": "docs/faq.md", "title": "FAQ", "ko": "자주 묻는 질문" },
         { "slug": "core/architecture", "path": "docs/architecture.md", "title": "Architecture", "ko": "아키텍처" },
         { "slug": "core/development", "path": "docs/development.md", "title": "Development", "ko": "개발 가이드" },
-        { "slug": "core/cli", "path": "docs/cli.md", "title": "CLI & Dictionary Contract", "ko": "CLI 및 사전 규격" },
         { "slug": "core/decisions", "path": "docs/decisions.md", "title": "Design Decisions", "ko": "설계 결정" }
       ]
     },
@@ -57,12 +57,12 @@
         { "slug": "tow/installation", "path": "docs/installation.md", "title": "Installation", "ko": "설치" },
         { "slug": "tow/usage", "path": "docs/usage.md", "title": "Usage & Workflows", "ko": "사용법 및 워크플로" },
         { "slug": "tow/reference", "path": "docs/reference.md", "title": "Skills Reference", "ko": "12개 스킬 레퍼런스" },
+        { "slug": "tow/methodology", "path": "docs/methodology.md", "title": "Vault Conventions & Helper", "ko": "볼트 규칙 및 헬퍼" },
+        { "slug": "tow/preservation", "path": "docs/preservation.md", "title": "Content Preservation", "ko": "원문 보존 원칙" },
         { "slug": "tow/troubleshooting", "path": "docs/troubleshooting.md", "title": "Troubleshooting", "ko": "문제 해결" },
         { "slug": "tow/faq", "path": "docs/faq.md", "title": "FAQ", "ko": "자주 묻는 질문" },
         { "slug": "tow/architecture", "path": "docs/architecture.md", "title": "Architecture", "ko": "아키텍처" },
         { "slug": "tow/development", "path": "docs/development.md", "title": "Development", "ko": "개발 가이드" },
-        { "slug": "tow/methodology", "path": "docs/methodology.md", "title": "Vault Conventions & Helper", "ko": "볼트 규칙 및 헬퍼" },
-        { "slug": "tow/preservation", "path": "docs/preservation.md", "title": "Content Preservation", "ko": "원문 보존 원칙" },
         { "slug": "tow/post-curation", "path": "docs/post-curation.md", "title": "Optional Post-Curation", "ko": "선택적 후처리" },
         { "slug": "tow/evaluation", "path": "docs/evaluation.md", "title": "Evaluation & Limits", "ko": "평가 및 검증 한계" }
       ]
