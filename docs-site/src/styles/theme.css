@@ -1,0 +1,30 @@
+/* Same palette as site/style.css. */
+:root {
+  --sl-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic';
+  --sl-content-width: 46rem;
+  --sl-color-accent-low: #2a1d45;
+  --sl-color-accent: #9b72f2;
+  --sl-color-accent-high: #d3bffb;
+  --sl-color-gray-1: #f3f1f8;
+  --sl-color-gray-2: #c6c0d2;
+  --sl-color-gray-3: #a29ab3;
+  --sl-color-gray-4: #5a5369;
+  --sl-color-gray-5: #2b2738;
+  --sl-color-gray-6: #13121a;
+  --sl-color-black: #0c0b10;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ece3fd;
+  --sl-color-accent: #7547d1;
+  --sl-color-accent-high: #41257d;
+  --sl-color-white: #17141f;
+  --sl-color-gray-1: #272233;
+  --sl-color-gray-2: #3a3448;
+  --sl-color-gray-3: #655d76;
+  --sl-color-gray-4: #8f879f;
+  --sl-color-gray-5: #cbc5d6;
+  --sl-color-gray-6: #efecf5;
+  --sl-color-gray-7: #f7f5fa;
+  --sl-color-black: #ffffff;
+}
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }

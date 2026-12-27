@@ -1,0 +1,31 @@
+---
+title: Tag Ontology
+description: AI에게 답 조각을 주지 말고, 읽을 책을 골라 주자.
+editUrl: https://github.com/tag-ontology/tag-ontology.github.io/edit/main/docs-site/pages/ko/index.mdx
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+**AI에게 답 조각을 주지 말고, 읽을 책을 골라 주자.**
+
+Tag Ontology는 노트와 문서에 붙인 태그를 작은 JSON 파일 하나로 관리합니다. 태그의 뜻, 다른 이름, 상위 태그와 관련 태그가 여기에 담깁니다. 사람은 이 파일을 그래프로 둘러보고, AI 에이전트는 같은 파일을 조회한 뒤 해당하는 문서를 통째로 열어 읽습니다.
+
+사전을 편집해도 Markdown 파일은 그대로입니다. 예외는 직접 선택할 때뿐입니다. VS Code에서 태그 이름을 바꿀 때 노트의 태그도 함께 바꾸도록 고를 수 있습니다.
+
+<LinkCard title="5분 시작" description="태그 두 개로 사전을 만들고, 그 사전으로 문서를 찾아봅니다." href="/docs/ko/quick-start/" />
+
+## 도구 고르기
+
+모든 도구가 같은 사전을 읽습니다. 하나로 시작하고 나중에 다른 도구를 더해도 됩니다.
+
+<CardGrid>
+  <LinkCard title="Obsidian" description="볼트 안에서 태그를 편집하고 여섯 가지 그래프로 탐색합니다. 데스크톱과 모바일을 지원합니다." href="/docs/ko/obsidian/installation/" />
+  <LinkCard title="VS Code" description="프로젝트 문서를 정리하고, 사이드바에서 Obsidian 볼트도 둘러봅니다." href="/docs/ko/vscode/installation/" />
+  <LinkCard title="TOW" description="Claude Code, Codex, Antigravity가 노트를 찾고 정리하게 하는 스킬입니다." href="/docs/ko/tow/installation/" />
+  <LinkCard title="Core & CLI" description="터미널, 스크립트, 직접 만든 코드에서 사전을 검사하고 노트를 조회합니다." href="/docs/ko/core/installation/" />
+</CardGrid>
+
+## 더 알아보기
+
+- [철학](/docs/ko/philosophy/): 글 조각 대신 지도를 색인하는 이유를 설명합니다.
+- [CLI 및 사전 계약](/docs/ko/core/cli/): 파일 형식, 명령, 종료 코드를 정확히 정의합니다.

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { convert, rewriteUrl } from './sync.mjs';
+
+const en = { repo: 'tag-ontology', branch: 'main', path: 'docs/usage.md', lang: 'en' };
+const ko = { ...en, path: 'docs/ko/usage.md', lang: 'ko' };
+
+test('links become site routes in the same language', () => {
+  assert.equal(rewriteUrl('cli.md#check', en), '/docs/core/cli/#check');
+  assert.equal(rewriteUrl('../cli.md', ko), '/docs/ko/core/cli/');
+  assert.equal(rewriteUrl('installation.md', ko), '/docs/ko/core/installation/');
+  assert.equal(rewriteUrl('https://github.com/tag-ontology/vscode-tag-ontology/blob/main/docs/faq.md', en), '/docs/vscode/faq/');
+});
+
+test('other files point at GitHub, and outside links stay', () => {
+  assert.equal(rewriteUrl('../CONTRIBUTING.md', en), 'https://github.com/tag-ontology/tag-ontology/blob/main/CONTRIBUTING.md');
+  assert.equal(rewriteUrl('a.png', en, true), 'https://raw.githubusercontent.com/tag-ontology/tag-ontology/main/docs/a.png');
+  assert.equal(rewriteUrl('https://example.com/a#b', en), 'https://example.com/a#b');
+});
+
+test('the heading becomes the title and code is left alone', () => {
+  const { title, description, text } = convert('# A `b` guide\n\nSee [CLI](cli.md).\n\n```md\n[x](cli.md)\n```\n\n`[y](cli.md)` [z](cli.md) [`v`](cli.md)\n', en);
+  assert.equal(title, 'A b guide');
+  assert.equal(description, 'See CLI.');
+  assert.match(text, /```md\n\[x\]\(cli\.md\)\n```/);
+  assert.match(text, /`\[y\]\(cli\.md\)` \[z\]\(\/docs\/core\/cli\/\) \[`v`\]\(\/docs\/core\/cli\/\)/);
+  assert.doesNotMatch(text, /^# /m);
+});

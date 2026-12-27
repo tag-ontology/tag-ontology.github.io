@@ -1,0 +1,17 @@
+{
+  "name": "tag-ontology-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.mjs",
+    "test": "node --test sync.test.mjs",
+    "dev": "node sync.mjs && astro dev",
+    "build": "node sync.mjs && astro build",
+    "preview": "astro preview",
+    "check": "node check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3"
+  }
+}

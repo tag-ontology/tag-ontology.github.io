@@ -1,0 +1,31 @@
+---
+title: Tag Ontology
+description: One index for people and AI to find the right book, not a snippet.
+editUrl: https://github.com/tag-ontology/tag-ontology.github.io/edit/main/docs-site/pages/index.mdx
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+**One index for people and AI to find the right book, not a snippet.**
+
+Tag Ontology keeps the tags of your notes and documents in one small JSON file: what each tag means, its other names, and which tags are broader or related. You browse it as a graph. An AI agent queries the same file, then opens the whole document it points to.
+
+Editing the dictionary leaves your Markdown files as they are. The only exception is one you choose: when you rename a tag in VS Code, you can also update it in your notes.
+
+<LinkCard title="Quick start" description="Make a two-tag dictionary and find a document with it, in five minutes." href="/docs/quick-start/" />
+
+## Choose your tool
+
+Every tool reads the same dictionary, so you can start with one and add another later.
+
+<CardGrid>
+  <LinkCard title="Obsidian" description="Edit tags and explore six graph views inside your vault, on desktop and mobile." href="/docs/obsidian/installation/" />
+  <LinkCard title="VS Code" description="Organize project documents, and browse your Obsidian vault from the sidebar." href="/docs/vscode/installation/" />
+  <LinkCard title="TOW" description="Skills that let Claude Code, Codex and Antigravity find and organize your notes." href="/docs/tow/installation/" />
+  <LinkCard title="Core & CLI" description="Check dictionaries and query notes from a terminal, a script or your own code." href="/docs/core/installation/" />
+</CardGrid>
+
+## Learn more
+
+- [Philosophy](/docs/philosophy/): why an index of the map beats an index of text fragments.
+- [CLI & Dictionary Contract](/docs/core/cli/): the exact file format, commands and exit codes.

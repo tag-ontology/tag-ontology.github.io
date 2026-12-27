@@ -1,0 +1,76 @@
+---
+title: Quick start
+description: Make a two-tag dictionary and find a document with it, in five minutes.
+editUrl: https://github.com/tag-ontology/tag-ontology.github.io/edit/main/docs-site/pages/quick-start.mdx
+---
+
+import { LinkCard, Steps } from '@astrojs/starlight/components';
+
+You will make a dictionary with two tags, tag one document, and find that document by its broader topic. You need [Node.js](https://nodejs.org/) 22.18 or later and an empty folder.
+
+<Steps>
+
+1. **Create the dictionary.** Save this as `.tow/tag-dictionary.json`. `broader` says that `dropout` belongs under `machine-learning`.
+
+   ```json title=".tow/tag-dictionary.json"
+   {
+     "machine-learning": {
+       "aliases": ["ML"],
+       "description": "Learning from data.",
+       "broader": []
+     },
+     "dropout": {
+       "description": "Randomly disables units to reduce overfitting.",
+       "broader": ["machine-learning"]
+     }
+   }
+   ```
+
+2. **Tag a document.** Save this as `docs/dropout.md`. It never mentions machine learning.
+
+   ```md title="docs/dropout.md"
+   ---
+   tags: [dropout]
+   ---
+
+   # Dropout
+
+   Dropout turns off random units during training.
+   ```
+
+3. **Check the dictionary.**
+
+   ```sh
+   npx tag-ontology check
+   ```
+
+   ```text title="Output"
+   No problems found.
+   ```
+
+4. **Find the document by its broader topic.** `ML` is an alias of `machine-learning`, and `dropout` sits under it, so the document is found.
+
+   ```sh
+   npx tag-ontology search-docs --tags ML
+   ```
+
+   ```text title="Output"
+   docs/dropout.md  dropout
+     # Dropout Dropout turns off random units during training.
+     tags: dropout
+   1 of 1 note
+   ```
+
+</Steps>
+
+An AI agent works the same way: it asks the dictionary which documents match, then reads the whole file.
+
+:::note
+`search-docs` is experimental, so its options and output may still change.
+:::
+
+## Next step
+
+<LinkCard title="See it as a graph in Obsidian" href="/docs/obsidian/installation/" />
+<LinkCard title="See it as a graph in VS Code" href="/docs/vscode/installation/" />
+<LinkCard title="Let an AI agent use it with TOW" href="/docs/tow/installation/" />
