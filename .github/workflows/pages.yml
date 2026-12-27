@@ -46,6 +46,15 @@ jobs:
           node --test site/test_dashboard.cjs
           python3 -m unittest discover -s site
           python3 site/collect.py --state "$RUNNER_TEMP/metrics.json" --out "$RUNNER_TEMP/site"
+      - name: Get the guides
+        # One clone per repository instead of one download per page, which GitHub often answers with a 503.
+        run: |
+          for repo in $(node -p "[...new Set(require('./docs-site/manifest.json').groups.map(g => g.repo))].join(' ')"); do
+            for try in 1 2 3; do
+              git clone --quiet --depth 1 --no-checkout --filter=blob:limit=1m "https://github.com/tag-ontology/$repo" "../$repo" && break
+              test "$try" -lt 3 && sleep $((try * 10))
+            done
+          done
       - name: Build docs
         working-directory: docs-site
         env:
