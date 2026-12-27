@@ -39,7 +39,7 @@
       <div class="source">
         <label for="metric" data-text="source">Distribution source</label>
         <select id="metric">
-          <option value="all" data-text="allChannels">All channels (Compare)</option>
+          <option value="all" data-text="allChannels">All channels (Obsidian · VS Code · npm)</option>
           <option value="obsidian">Obsidian Community Plugins</option>
           <option value="vscode">VS Code (Marketplace + Open VSX)</option>
           <option value="core">npm · tag-ontology</option>
@@ -106,7 +106,7 @@
 
     <section id="methodology" class="methodology" aria-labelledby="method-title">
       <h2 id="method-title" data-text="statsMethodTitle">How to read these numbers</h2>
-      <p data-text="statsMethodIntro">The dashboard shows activity reported by each distribution source. Download counts can include updates or automated requests, while the Marketplace has its own install counter. The dashboard keeps these metrics separate.</p>
+      <p data-text="statsMethodIntro">The dashboard shows activity reported by each distribution source. VS Code combines VS Marketplace installs and Open VSX downloads (which include updates), while npm and Obsidian remain separate.</p>
       <dl class="source-methods">
         <div><dt>Obsidian</dt><dd><p data-text="methodObsidian">Obsidian publishes a cumulative plugin count. Obsidian Plugin Download Stats reconstructs previous readings from the stats file’s Git history.</p><a href="https://github.com/yulei-chen/obsidian-plugin-download-stats" data-text="sourceMethodLink">Data source</a></dd></div>
         <div><dt>VS Code (Marketplace + Open VSX)</dt><dd><p data-text="methodVscode">Combines the VS Marketplace public install counter with Open VSX’s 52-week daily download analytics API (which includes extension updates).</p><a href="https://marketplace.visualstudio.com/items?itemName=namhyeonko.tag-ontology">VS Marketplace</a> · <a href="https://open-vsx.org/api/namhyeonko/tag-ontology/analytics/downloads">Open VSX Analytics</a></dd></div>
