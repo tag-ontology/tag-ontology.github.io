@@ -5,14 +5,13 @@ import { BASE, manifest, pages } from './sync.mjs';
 const item = page => ({ label: page.title, translations: { ko: page.ko }, slug: page.slug });
 const bySlug = slug => item(pages.find(p => p.slug === slug));
 
-const reference = ['core/cli', 'core/decisions', 'tow/methodology', 'tow/preservation', 'tow/evaluation'];
 const contributing = /\/(architecture|development)$/;
 const tool = id => {
   const group = manifest.groups.find(g => g.id === id);
   return {
     label: group.title,
     collapsed: true,
-    items: group.pages.filter(p => !reference.includes(p.slug) && !contributing.test(p.slug)).map(item),
+    items: group.pages.filter(p => !contributing.test(p.slug)).map(item),
   };
 };
 
@@ -47,7 +46,6 @@ export default defineConfig({
         ],
       },
       { label: 'Tools', translations: { ko: '도구별 안내' }, items: ['obsidian', 'vscode', 'tow', 'core'].map(tool) },
-      { label: 'Reference', translations: { ko: '레퍼런스' }, items: reference.map(bySlug) },
       {
         label: 'Contributing', translations: { ko: '기여하기' },
         items: manifest.groups.map(g => ({
