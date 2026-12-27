@@ -87,7 +87,12 @@ body {
 .header site-search button { border-radius: 10px; border-color: var(--line); background: var(--surface); }
 .header site-search button:hover { border-color: var(--line-strong); }
 starlight-theme-select label, starlight-lang-select label { font-size: 0.82rem; color: var(--sl-color-gray-3); }
-starlight-theme-select label { --sl-select-width: 7.75em !important; }
+starlight-theme-select label { --sl-select-width: 8.5em !important; }
+/* Tablets have no room for everything. */
+@media (min-width: 50rem) and (max-width: 64rem) {
+  .header .site-link:last-child { display: none; }
+  .header .right-group { gap: 0.25rem; }
+}
 
 /* Side menu */
 .sidebar-pane { scrollbar-gutter: auto; scrollbar-width: thin; }
@@ -121,10 +126,10 @@ starlight-theme-select label { --sl-select-width: 7.75em !important; }
   font-weight: 700;
   text-wrap: balance;
   padding-bottom: 0.08em;
-  background: var(--title);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+}
+/* On paper the background is left out, so the title keeps its plain color there. */
+@media screen {
+  .content-panel h1 { background: var(--title); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 .sl-markdown-content :is(h2, h3, h4) { letter-spacing: -0.02em; font-weight: 650; }
 .sl-markdown-content > .sl-heading-wrapper.level-h2 { margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
@@ -133,7 +138,7 @@ starlight-theme-select label { --sl-select-width: 7.75em !important; }
 .sl-markdown-content blockquote { padding: 0.9rem 1.1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--accent-soft); }
 .sl-markdown-content hr { border-color: var(--line); }
 .sl-markdown-content table:not(:where(.not-content *)) { border: 1px solid var(--line); border-radius: 14px; border-collapse: separate; border-spacing: 0; background: var(--surface); font-size: 0.9rem; }
-@media (min-width: 50rem) { .sl-markdown-content table:not(:where(.not-content *)) { display: table; width: 100%; } }
+@media (min-width: 72rem) { .sl-markdown-content table:not(:where(.not-content *)) { display: table; width: 100%; } }
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); }
 .sl-markdown-content th:not(:where(.not-content *)) { font-size: 0.8rem; font-weight: 600; color: var(--sl-color-gray-3); }
 .sl-markdown-content tr:last-child td { border-bottom: 0; }
