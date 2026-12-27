@@ -32,7 +32,7 @@ export default defineConfig({
     title: 'Tag Ontology',
     logo: { src: './src/assets/icon.png' },
     favicon: '/icon.png',
-    customCss: ['./src/styles/theme.css'],
+    customCss: ['pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css', './src/styles/theme.css'],
     defaultLocale: 'root',
     locales: { root: { label: 'English', lang: 'en' }, ko: { label: '한국어', lang: 'ko' } },
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tag-ontology' }],

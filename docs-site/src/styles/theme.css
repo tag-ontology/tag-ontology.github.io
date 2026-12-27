@@ -1,6 +1,6 @@
 /* Same palette as site/style.css. */
 :root {
-  --sl-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic';
+  --sl-font: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic';
   --sl-content-width: 46rem;
   --sl-color-accent-low: #2a1d45;
   --sl-color-accent: #9b72f2;

@@ -66,7 +66,10 @@ async function source(repo, branch, path) {
   const cwd = fileURLToPath(new URL(repo, workspace));
   if (existsSync(cwd)) {
     const git = (...args) => run('git', ['-C', cwd, ...args], { maxBuffer: 1e7 }).then(r => r.stdout);
-    return await git('ls-tree', '--name-only', `origin/${branch}`, path) ? git('show', `origin/${branch}:${path}`) : null;
+    // DOCS_BRANCH previews guides from a local branch, in the repositories that have it.
+    const draft = process.env.DOCS_BRANCH;
+    const ref = draft && await git('branch', '--list', draft) ? draft : `origin/${branch}`;
+    return await git('ls-tree', '--name-only', ref, path) ? git('show', `${ref}:${path}`) : null;
   }
   const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`, { signal: AbortSignal.timeout(20_000) });
   if (response.status === 404) return null;

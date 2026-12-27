@@ -11,5 +11,6 @@ npm ci
 npm test
 npm run build
 npm run check     # links and anchors in the built pages
+DOCS_BRANCH=my-branch npm run build   # preview unpublished guides
 npm run preview   # http://localhost:4321/docs/ (stop with: npx astro preview stop)
 ```
