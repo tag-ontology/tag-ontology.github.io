@@ -18,6 +18,12 @@ test('other files point at GitHub, and outside links stay', () => {
   assert.equal(rewriteUrl('https://example.com/a#b', en), 'https://example.com/a#b');
 });
 
+test('bold closes before a Korean particle', () => {
+  const { text } = convert('# 가\n\n**설정(Settings)**을 열고 **`a`**를 누르고 **저장**합니다.\n\n```md\n**가(b)**를\n```\n', ko);
+  assert.match(text, /<strong>설정\(Settings\)<\/strong>을 열고 <strong>`a`<\/strong>를 누르고 \*\*저장\*\*합니다/);
+  assert.match(text, /\n\*\*가\(b\)\*\*를\n/);
+});
+
 test('the heading becomes the title and code is left alone', () => {
   const { title, description, text } = convert('# A `b` guide\n\nSee [CLI](cli.md) for every command and its options.\n\n```md\n[x](cli.md)\n```\n\n`[y](cli.md)` [z](cli.md) [`v`](cli.md)\n', en);
   assert.equal(title, 'A b guide');

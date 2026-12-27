@@ -1,5 +1,5 @@
 // Copies the Markdown guides of the four repositories into src/content/docs.
-// The page list is site/docs-manifest.json, shared with the live site.
+// The page list is manifest.json.
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -12,11 +12,11 @@ const run = promisify(execFile);
 const here = new URL('./', import.meta.url);
 const workspace = new URL('../../', here);
 export const BASE = '/docs';
-export const manifest = JSON.parse(await readFile(new URL('../site/docs-manifest.json', here), 'utf8'));
+export const manifest = JSON.parse(await readFile(new URL('manifest.json', here), 'utf8'));
 const owner = manifest.owner;
 
 export const pages = [
-  { slug: 'philosophy', path: 'docs/philosophy.md', title: 'Philosophy', titleKey: 'docsNavPhilosophy', repo: 'tag-ontology', branch: 'main' },
+  { slug: 'philosophy', path: 'docs/philosophy.md', title: 'Philosophy', ko: '철학', repo: 'tag-ontology', branch: 'main' },
   ...manifest.groups.flatMap(g => g.pages.map(p => ({ ...p, repo: g.repo, branch: g.branch }))),
 ];
 const routes = new Map(pages.map(p => [`${p.repo}/${p.path}`, p.slug]));
@@ -49,6 +49,9 @@ export function convert(markdown, page) {
     // Code matches first, so only links outside it are rewritten. A link's label may itself be code.
     .replace(/^ *(`{3,}|~{3,})[\s\S]*?^ *\1[^\n]*$|`[^`\n]+`|(!?)(\[(?:[^\[\]]|\[[^\]]*\])*\]\()([^)\s]+)/gm,
       (match, _fence, bang, label, url) => url ? bang + label + rewriteUrl(url, page, bang === '!') : match)
+    // Markdown does not close bold after punctuation when a Korean particle follows, as in **설정(Settings)**을.
+    .replace(/^ *(`{3,}|~{3,})[\s\S]*?^ *\1[^\n]*$|\*\*(?=\S)([^*\n]*[^*\s\p{L}\p{N}])\*\*(?=\p{Script=Hangul})/gmu,
+      (match, _fence, bold) => bold ? `<strong>${bold}</strong>` : match)
     .trim();
   const plain = text => text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`>]/g, '').replace(/\s+/g, ' ').trim();
   const intro = body.split(/\n\s*\n/).map(plain).find(p => p.length > 40 && /^[\p{L}@]/u.test(p)) ?? '';

@@ -1,16 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { BASE, manifest, pages } from './sync.mjs';
 
-// The live site keeps its Korean labels in a browser script; read them from there.
-const context = {};
-context.globalThis = context;
-runInNewContext(readFileSync(new URL('../site/locales.js', import.meta.url), 'utf8'), context);
-const korean = context.siteLocales.ko.messages;
-
-const item = page => ({ label: page.title, translations: { ko: korean[page.titleKey] }, slug: page.slug });
+const item = page => ({ label: page.title, translations: { ko: page.ko }, slug: page.slug });
 const bySlug = slug => item(pages.find(p => p.slug === slug));
 
 const reference = ['core/cli', 'core/decisions', 'tow/methodology', 'tow/preservation', 'tow/evaluation'];
@@ -18,7 +10,7 @@ const contributing = /\/(architecture|development)$/;
 const tool = id => {
   const group = manifest.groups.find(g => g.id === id);
   return {
-    label: korean[group.titleKey],
+    label: group.title,
     collapsed: true,
     items: group.pages.filter(p => !reference.includes(p.slug) && !contributing.test(p.slug)).map(item),
   };
@@ -35,6 +27,8 @@ export default defineConfig({
     customCss: ['pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css', './src/styles/theme.css'],
     defaultLocale: 'root',
     locales: { root: { label: 'English', lang: 'en' }, ko: { label: '한국어', lang: 'ko' } },
+    // Links from before each language had its own address used ?lang=ko.
+    head: [{ tag: 'script', content: `if (new URLSearchParams(location.search).get('lang') === 'ko' && !location.pathname.startsWith('${BASE}/ko/')) location.replace(location.pathname.replace('${BASE}/', '${BASE}/ko/') + location.hash);` }],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tag-ontology' }],
     sidebar: [
       {
@@ -50,8 +44,15 @@ export default defineConfig({
       {
         label: 'Contributing', translations: { ko: '기여하기' },
         items: manifest.groups.map(g => ({
-          label: korean[g.titleKey], collapsed: true, items: g.pages.filter(p => contributing.test(p.slug)).map(item),
+          label: g.title, collapsed: true, items: g.pages.filter(p => contributing.test(p.slug)).map(item),
         })),
+      },
+      {
+        label: 'Website', translations: { ko: '웹사이트' },
+        items: [
+          { label: 'Home', translations: { ko: '홈' }, link: 'https://tag-ontology.github.io/' },
+          { label: 'Download stats', translations: { ko: '다운로드 통계' }, link: 'https://tag-ontology.github.io/stats/' },
+        ],
       },
     ],
   })],

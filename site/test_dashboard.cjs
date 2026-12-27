@@ -52,20 +52,13 @@ test("combineDaily sums overlapping days across npm packages without fabricating
   );
 });
 
-test("landing, docs, manifest, and stats markup use defined translation keys", () => {
+test("landing and stats markup use defined translation keys", () => {
   const { readFileSync } = require("node:fs");
   const { join } = require("node:path");
-  for (const page of ["index.html", "docs/index.html", "docs/philosophy/index.html", "stats/index.html"]) {
+  for (const page of ["index.html", "stats/index.html"]) {
     const html = readFileSync(join(__dirname, page), "utf8");
     for (const [, key] of html.matchAll(/data-(?:text|label|title|description|alt)="([^"]+)"/g)) {
       assert.ok(Object.hasOwn(globalThis.siteLocales.en.messages, key), `${page}: ${key}`);
-    }
-  }
-  const manifest = JSON.parse(readFileSync(join(__dirname, "docs-manifest.json"), "utf8"));
-  for (const group of manifest.groups) {
-    assert.ok(Object.hasOwn(globalThis.siteLocales.en.messages, group.titleKey), group.titleKey);
-    for (const page of group.pages) {
-      assert.ok(Object.hasOwn(globalThis.siteLocales.en.messages, page.titleKey), page.titleKey);
     }
   }
 });
