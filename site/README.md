@@ -1,6 +1,6 @@
 # Ecosystem site
 
-The landing page introduces the [Tag Ontology philosophy](../docs/philosophy.md) and its four surfaces (Obsidian, VS Code, Core & CLI, TOW). The `/docs/` hub provides the shell for unified documentation, and the separate `/stats/` page displays public distribution metrics.
+The landing page introduces the [Tag Ontology philosophy](https://github.com/tag-ontology/tag-ontology/blob/main/docs/philosophy.md) and its four surfaces (Obsidian, VS Code, Core & CLI, TOW). The documentation is built in [`docs-site/`](../docs-site/README.md). The separate `/stats/` page displays public distribution metrics.
 
 ## Preview
 

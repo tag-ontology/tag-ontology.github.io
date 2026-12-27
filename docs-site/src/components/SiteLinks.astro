@@ -1,0 +1,15 @@
+---
+// The landing page's top links, in place of Starlight's social icons.
+const korean = Astro.locals.starlightRoute.locale === 'ko';
+const lang = korean ? '?lang=ko' : '';
+---
+
+<a class="site-link" href={korean ? '/docs/ko/' : '/docs/'} aria-current="true">{korean ? '문서' : 'Docs'}</a>
+<a class="site-link" href={`https://tag-ontology.github.io/stats/${lang}`}>{korean ? '통계' : 'Stats'}</a>
+<a class="site-link" href="https://github.com/tag-ontology">GitHub</a>
+
+<style>
+  .site-link { padding: 5px 10px; border-radius: 10px; font-size: 0.88rem; font-weight: 500; color: var(--sl-color-gray-3); text-decoration: none; white-space: nowrap; }
+  .site-link:hover { color: var(--sl-color-white); background: var(--surface-hover); }
+  .site-link[aria-current] { color: var(--sl-color-white); background: var(--accent-soft); }
+</style>

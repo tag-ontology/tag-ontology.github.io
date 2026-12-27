@@ -24,7 +24,7 @@ python3 site/collect.py
 python3 -m http.server 8764 --bind 127.0.0.1 -d site/dist
 ```
 
-See [site/README.md](site/README.md) for build and deployment details.
+See [site/README.md](site/README.md) for the landing and stats pages and deployment, and [docs-site/README.md](docs-site/README.md) for the documentation.
 
 ## License
 

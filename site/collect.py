@@ -9,7 +9,6 @@ import re
 import shutil
 from urllib.request import Request, urlopen
 
-from build_docs import build_docs
 
 DAY = timedelta(days=1)
 NPM = "https://api.npmjs.org/downloads/range/"
@@ -201,15 +200,13 @@ def stamp_asset_urls(output: Path, asset_names: tuple[str, ...]) -> None:
 
 def build_site(output, data):
     stats = output / "stats"
-    docs = output / "docs"
     assets = output / "assets"
-    for directory in (stats, docs, assets):
+    for directory in (stats, assets):
         directory.mkdir(parents=True, exist_ok=True)
     versioned_assets = (
         "style.css",
         "landing.css",
         "landing.js",
-        "docs.css",
         "dashboard.js",
         "chart-data.js",
         "locales.js",
@@ -220,12 +217,6 @@ def build_site(output, data):
     for asset in (ROOT / "assets").iterdir():
         if asset.is_file():
             shutil.copyfile(asset, assets / asset.name)
-    for doc_file in (ROOT / "docs").rglob("*"):
-        if doc_file.is_file():
-            destination = docs / doc_file.relative_to(ROOT / "docs")
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(doc_file, destination)
-    build_docs(docs)
     shutil.copyfile(ROOT / "stats" / "index.html", stats / "index.html")
     (stats / "metrics.js").write_text(f"globalThis.ontologyMetrics = {json.dumps(data)};\n", encoding="utf-8")
     stamp_asset_urls(output, versioned_assets)

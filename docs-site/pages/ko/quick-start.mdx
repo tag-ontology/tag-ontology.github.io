@@ -1,0 +1,77 @@
+---
+title: 5분 시작
+description: 태그 두 개로 사전을 만들고, 그 사전으로 문서를 찾아봅니다.
+editUrl: https://github.com/tag-ontology/tag-ontology.github.io/edit/main/docs-site/pages/ko/quick-start.mdx
+---
+
+import { LinkCard, Steps } from '@astrojs/starlight/components';
+
+태그 두 개로 사전을 만들고 문서 하나에 태그를 붙인 다음, 상위 주제로 그 문서를 찾아봅니다. [Node.js](https://nodejs.org/) 22.18 이상과 빈 폴더가 필요합니다.
+
+<Steps>
+
+1. **사전을 만듭니다.** 아래 내용을 `.tow/tag-dictionary.json`으로 저장하세요. `broader`는 `dropout`이 `machine-learning` 아래에 있다는 뜻입니다.
+
+   ```json title=".tow/tag-dictionary.json"
+   {
+     "machine-learning": {
+       "aliases": ["ML"],
+       "description": "Learning from data.",
+       "broader": []
+     },
+     "dropout": {
+       "description": "Randomly disables units to reduce overfitting.",
+       "broader": ["machine-learning"]
+     }
+   }
+   ```
+
+2. **문서에 태그를 붙입니다.** 아래 내용을 `docs/dropout.md`로 저장하세요. 본문에는 machine learning이라는 말이 없습니다.
+
+   ```md title="docs/dropout.md"
+   ---
+   tags: [dropout]
+   ---
+
+   # Dropout
+
+   Dropout turns off random units during training.
+   ```
+
+3. **사전을 검사합니다.**
+
+   ```sh
+   npx tag-ontology check
+   ```
+
+   ```text title="출력"
+   No problems found.
+   ```
+
+4. **상위 주제로 문서를 찾습니다.** `ML`은 `machine-learning`의 별칭이고 `dropout`은 그 아래에 있으므로 문서가 검색됩니다.
+
+   ```sh
+   npx tag-ontology show ML --notes
+   ```
+
+   ```text title="출력"
+   machine-learning (matched alias ML)
+   Learning from data.
+   Aliases: ML
+   Path: machine-learning
+   Children: dropout
+   Related: -
+   Narrower tags in total: 1
+   Notes: 0 direct, 1 with narrower tags
+     docs/dropout.md
+   ```
+
+</Steps>
+
+AI 에이전트도 같은 방식으로 일합니다. 어떤 문서가 맞는지 사전에 묻고, 찾은 파일을 통째로 읽습니다.
+
+## 다음 단계
+
+<LinkCard title="Obsidian에서 그래프로 보기" href="/docs/ko/obsidian/installation/" />
+<LinkCard title="VS Code에서 그래프로 보기" href="/docs/ko/vscode/installation/" />
+<LinkCard title="TOW로 AI 에이전트에 연결하기" href="/docs/ko/tow/installation/" />

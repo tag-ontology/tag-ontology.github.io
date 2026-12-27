@@ -1,0 +1,47 @@
+---
+// The landing page's four tool cards. Each names the tool, its link and one line about it.
+interface Props { tools: { name: string; meta: string; href: string; text: string }[] }
+const { tools } = Astro.props;
+---
+
+<ul class="tools not-content">
+  {tools.map(({ name, meta, href, text }) => (
+    <li>
+      <a class="card" href={href}>
+        <div class="stage" aria-hidden="true">
+          {name === 'Obsidian' && (
+            <svg viewBox="0 0 220 104">
+              <path d="M110 22 58 58M110 22l58 32M58 58l22 30" />
+              <path class="related" d="M80 88q56 8 88-34" />
+              <circle class="on" cx="110" cy="22" r="8" /><circle cx="58" cy="58" r="6" /><circle class="on" cx="80" cy="88" r="7" /><circle class="teal" cx="168" cy="54" r="6" />
+            </svg>
+          )}
+          {name === 'VS Code' && <pre>▾ machine-learning{'\n'}  ▾ deep-learning{'\n'}<b>    • dropout</b>{'\n'}  • overfitting</pre>}
+          {name === 'TOW' && <pre><b>/tow-query</b> overfitting{'\n'}01 match → dropout{'\n'}<i>02 Notes/Dropout.md</i></pre>}
+          {name === 'Core & CLI' && <pre><b>$</b> npx tag-ontology show ML{'\n'}Children: dropout{'\n'}<i>Notes: 1</i></pre>}
+        </div>
+        <div class="body"><small>{meta}</small><strong>{name}</strong><p>{text}</p></div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 14px; padding: 0; margin-top: 1.25rem; list-style: none; }
+  .card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--lift); }
+  .stage { display: grid; align-items: center; height: 128px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: radial-gradient(var(--line-strong) 1px, transparent 1.2px) 0 0 / 16px 16px, var(--stage); }
+  pre { margin: 0; font: 12px/1.75 var(--__sl-font-mono); color: var(--sl-color-gray-3); }
+  b { font-weight: 600; color: var(--sl-color-text-accent); }
+  i { font-style: normal; color: var(--teal); }
+  svg { width: 100%; height: 104px; fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.4; }
+  circle { fill: var(--surface); }
+  .on { fill: var(--sl-color-accent); stroke: var(--sl-color-accent-high); }
+  .related, .teal { stroke: var(--teal); }
+  .related { stroke-dasharray: 3 4; }
+  .body { padding: 16px 18px 18px; }
+  small { font: 11.5px var(--__sl-font-mono); color: var(--sl-color-gray-3); }
+  strong { display: block; margin-top: 6px; font-size: 1.05rem; letter-spacing: -0.015em; color: var(--sl-color-white); }
+  p { margin: 6px 0 0; font-size: 0.89rem; line-height: 1.6; color: var(--sl-color-gray-3); }
+  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+</style>
