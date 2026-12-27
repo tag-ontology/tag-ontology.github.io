@@ -1,8 +1,13 @@
 // Copies the Markdown guides of the four repositories into src/content/docs.
 // The page list is site/docs-manifest.json, shared with the live site.
+import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
 
 const here = new URL('./', import.meta.url);
 const workspace = new URL('../../', here);
@@ -46,7 +51,7 @@ export function convert(markdown, page) {
       (match, _fence, bang, label, url) => url ? bang + label + rewriteUrl(url, page, bang === '!') : match)
     .trim();
   const plain = text => text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`>]/g, '').replace(/\s+/g, ' ').trim();
-  const intro = body.split(/\n\s*\n/).map(plain).find(p => /^[\p{L}@]/u.test(p)) ?? '';
+  const intro = body.split(/\n\s*\n/).map(plain).find(p => p.length > 40 && /^[\p{L}@]/u.test(p)) ?? '';
   const frontmatter = {
     title: heading ? plain(heading[1]) : page.title,
     description: intro.length > 160 ? `${intro.slice(0, 159)}…` : intro,
@@ -56,20 +61,17 @@ export function convert(markdown, page) {
   return { ...frontmatter, text: `---\n${yaml}\n---\n\n${body}\n` };
 }
 
-/** The sibling checkout when there is one, GitHub otherwise. Null when the file does not exist. */
+/** The published text: the sibling checkout's origin branch, or GitHub. Null when the file does not exist. */
 async function source(repo, branch, path) {
-  try {
-    await readFile(new URL(`${repo}/package.json`, workspace)).catch(() => readFile(new URL(`${repo}/README.md`, workspace)));
-  } catch {
-    const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`, { signal: AbortSignal.timeout(20_000) });
-    if (response.status === 404) return null;
-    if (!response.ok) throw new Error(`${response.status} ${response.url}`);
-    return response.text();
+  const cwd = fileURLToPath(new URL(repo, workspace));
+  if (existsSync(cwd)) {
+    const git = (...args) => run('git', ['-C', cwd, ...args], { maxBuffer: 1e7 }).then(r => r.stdout);
+    return await git('ls-tree', '--name-only', `origin/${branch}`, path) ? git('show', `origin/${branch}:${path}`) : null;
   }
-  return readFile(new URL(`${repo}/${path}`, workspace), 'utf8').catch(error => {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  });
+  const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`, { signal: AbortSignal.timeout(20_000) });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`${response.status} ${response.url}`);
+  return response.text();
 }
 
 async function sync() {

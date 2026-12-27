@@ -19,9 +19,9 @@ test('other files point at GitHub, and outside links stay', () => {
 });
 
 test('the heading becomes the title and code is left alone', () => {
-  const { title, description, text } = convert('# A `b` guide\n\nSee [CLI](cli.md).\n\n```md\n[x](cli.md)\n```\n\n`[y](cli.md)` [z](cli.md) [`v`](cli.md)\n', en);
+  const { title, description, text } = convert('# A `b` guide\n\nSee [CLI](cli.md) for every command and its options.\n\n```md\n[x](cli.md)\n```\n\n`[y](cli.md)` [z](cli.md) [`v`](cli.md)\n', en);
   assert.equal(title, 'A b guide');
-  assert.equal(description, 'See CLI.');
+  assert.equal(description, 'See CLI for every command and its options.');
   assert.match(text, /```md\n\[x\]\(cli\.md\)\n```/);
   assert.match(text, /`\[y\]\(cli\.md\)` \[z\]\(\/docs\/core\/cli\/\) \[`v`\]\(\/docs\/core\/cli\/\)/);
   assert.doesNotMatch(text, /^# /m);

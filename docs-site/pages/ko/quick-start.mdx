@@ -51,23 +51,24 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 4. **상위 주제로 문서를 찾습니다.** `ML`은 `machine-learning`의 별칭이고 `dropout`은 그 아래에 있으므로 문서가 검색됩니다.
 
    ```sh
-   npx tag-ontology search-docs --tags ML
+   npx tag-ontology show ML --notes
    ```
 
    ```text title="출력"
-   docs/dropout.md  dropout
-     # Dropout Dropout turns off random units during training.
-     tags: dropout
-   1 of 1 note
+   machine-learning (matched alias ML)
+   Learning from data.
+   Aliases: ML
+   Path: machine-learning
+   Children: dropout
+   Related: -
+   Narrower tags in total: 1
+   Notes: 0 direct, 1 with narrower tags
+     docs/dropout.md
    ```
 
 </Steps>
 
 AI 에이전트도 같은 방식으로 일합니다. 어떤 문서가 맞는지 사전에 묻고, 찾은 파일을 통째로 읽습니다.
-
-:::note
-`search-docs`는 실험 기능이라 옵션과 출력이 바뀔 수 있습니다.
-:::
 
 ## 다음 단계
 

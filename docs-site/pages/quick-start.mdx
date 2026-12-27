@@ -51,23 +51,24 @@ You will make a dictionary with two tags, tag one document, and find that docume
 4. **Find the document by its broader topic.** `ML` is an alias of `machine-learning`, and `dropout` sits under it, so the document is found.
 
    ```sh
-   npx tag-ontology search-docs --tags ML
+   npx tag-ontology show ML --notes
    ```
 
    ```text title="Output"
-   docs/dropout.md  dropout
-     # Dropout Dropout turns off random units during training.
-     tags: dropout
-   1 of 1 note
+   machine-learning (matched alias ML)
+   Learning from data.
+   Aliases: ML
+   Path: machine-learning
+   Children: dropout
+   Related: -
+   Narrower tags in total: 1
+   Notes: 0 direct, 1 with narrower tags
+     docs/dropout.md
    ```
 
 </Steps>
 
 An AI agent works the same way: it asks the dictionary which documents match, then reads the whole file.
-
-:::note
-`search-docs` is experimental, so its options and output may still change.
-:::
 
 ## Next step
 
