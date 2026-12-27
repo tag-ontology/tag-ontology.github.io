@@ -1,12 +1,11 @@
 ---
-title: Tag Ontology
+title: "사람과 AI가 같은 색인으로, 답\u00a0조각이 아니라 읽을 책을 찾습니다."
 description: 사람과 AI가 같은 색인으로, 답 조각이 아니라 읽을 책을 찾습니다.
 editUrl: https://github.com/tag-ontology/tag-ontology.github.io/edit/main/docs-site/pages/ko/index.mdx
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-
-**사람과 AI가 같은 색인으로, 답 조각이 아니라 읽을 책을 찾습니다.**
+import { LinkCard } from '@astrojs/starlight/components';
+import Tools from '../../../components/Tools.astro';
 
 Tag Ontology는 노트와 문서에 붙인 태그를 작은 JSON 파일 하나로 관리합니다. 태그의 뜻, 다른 이름, 상위 태그와 관련 태그가 여기에 담깁니다. 사람은 이 파일을 그래프로 둘러보고, AI 에이전트는 같은 파일을 조회한 뒤 해당하는 문서를 통째로 열어 읽습니다.
 
@@ -18,12 +17,12 @@ Tag Ontology는 노트와 문서에 붙인 태그를 작은 JSON 파일 하나�
 
 모든 도구가 같은 사전을 읽습니다. 하나로 시작하고 나중에 다른 도구를 더해도 됩니다.
 
-<CardGrid>
-  <LinkCard title="Obsidian" description="볼트 안에서 태그를 편집하고 여섯 가지 그래프로 탐색합니다. 데스크톱과 모바일을 지원합니다." href="/docs/ko/obsidian/installation/" />
-  <LinkCard title="VS Code" description="프로젝트 문서를 정리하고, 사이드바에서 Obsidian 볼트도 둘러봅니다." href="/docs/ko/vscode/installation/" />
-  <LinkCard title="TOW" description="Claude Code, Codex, Antigravity가 노트를 찾고 정리하게 하는 스킬입니다." href="/docs/ko/tow/installation/" />
-  <LinkCard title="Core & CLI" description="터미널, 스크립트, 직접 만든 코드에서 사전을 검사하고 노트를 조회합니다." href="/docs/ko/core/installation/" />
-</CardGrid>
+<Tools tools={[
+  { name: "Obsidian", meta: "데스크톱 · 모바일", href: '/docs/ko/obsidian/installation/', text: "볼트 안에서 태그를 편집하고 여섯 가지 그래프로 탐색합니다. 데스크톱과 모바일을 지원합니다." },
+  { name: "VS Code", meta: "VS Code · Cursor · Open VSX", href: '/docs/ko/vscode/installation/', text: "프로젝트 문서를 정리하고, 사이드바에서 Obsidian 볼트도 둘러봅니다." },
+  { name: "TOW", meta: "Claude Code · Codex · Antigravity", href: '/docs/ko/tow/installation/', text: "Claude Code, Codex, Antigravity가 노트를 찾고 정리하게 하는 스킬입니다." },
+  { name: "Core & CLI", meta: "npm · 라이브러리와 CLI", href: '/docs/ko/core/installation/', text: "터미널, 스크립트, 직접 만든 코드에서 사전을 검사하고 노트를 조회합니다." },
+]} />
 
 ## 더 알아보기
 

@@ -25,12 +25,18 @@ export default defineConfig({
     logo: { src: './src/assets/icon.png' },
     favicon: '/icon.png',
     customCss: ['pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css', './src/styles/theme.css'],
+    expressiveCode: {
+      styleOverrides: {
+        borderRadius: '14px', borderColor: 'var(--line)', codeBackground: 'var(--surface)', codeFontSize: '0.84rem',
+        frames: { frameBoxShadowCssValue: 'none', editorTabBarBackground: 'var(--surface)', editorTabBarBorderBottomColor: 'var(--line)', editorActiveTabBackground: 'var(--surface)', editorActiveTabIndicatorTopColor: 'transparent', editorActiveTabIndicatorBottomColor: 'var(--sl-color-accent)', terminalBackground: 'var(--surface)', terminalTitlebarBackground: 'var(--surface)', terminalTitlebarBorderBottomColor: 'var(--line)' },
+      },
+    },
     defaultLocale: 'root',
     locales: { root: { label: 'English', lang: 'en' }, ko: { label: '한국어', lang: 'ko' } },
     routeMiddleware: './src/route-data.ts',
-    // Links from before each language had its own address used ?lang=ko.
-    head: [{ tag: 'script', content: `if (new URLSearchParams(location.search).get('lang') === 'ko' && !location.pathname.startsWith('${BASE}/ko/')) location.replace(location.pathname.replace('${BASE}/', '${BASE}/ko/') + location.hash);` }],
-    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tag-ontology' }],
+    // Dark first, like the landing page. Links from before each language had its own address used ?lang=ko.
+    head: [{ tag: 'script', content: `if (localStorage.getItem('starlight-theme') === null) localStorage.setItem('starlight-theme', 'dark');` }, { tag: 'script', content: `if (new URLSearchParams(location.search).get('lang') === 'ko' && !location.pathname.startsWith('${BASE}/ko/')) location.replace(location.pathname.replace('${BASE}/', '${BASE}/ko/') + location.hash);` }],
+    components: { SocialIcons: './src/components/SiteLinks.astro' },
     sidebar: [
       {
         label: 'Start here', translations: { ko: '시작하기' },
@@ -47,13 +53,6 @@ export default defineConfig({
         items: manifest.groups.map(g => ({
           label: g.title, collapsed: true, items: g.pages.filter(p => contributing.test(p.slug)).map(item),
         })),
-      },
-      {
-        label: 'Website', translations: { ko: '웹사이트' },
-        items: [
-          { label: 'Home', translations: { ko: '홈' }, link: 'https://tag-ontology.github.io/' },
-          { label: 'Download stats', translations: { ko: '다운로드 통계' }, link: 'https://tag-ontology.github.io/stats/' },
-        ],
       },
     ],
   })],

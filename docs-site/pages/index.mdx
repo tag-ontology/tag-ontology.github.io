@@ -1,12 +1,11 @@
 ---
-title: Tag Ontology
+title: "One index for people and AI to find the right book, not a snippet."
 description: One index for people and AI to find the right book, not a snippet.
 editUrl: https://github.com/tag-ontology/tag-ontology.github.io/edit/main/docs-site/pages/index.mdx
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-
-**One index for people and AI to find the right book, not a snippet.**
+import { LinkCard } from '@astrojs/starlight/components';
+import Tools from '../../components/Tools.astro';
 
 Tag Ontology keeps the tags of your notes and documents in one small JSON file: what each tag means, its other names, and which tags are broader or related. You browse it as a graph. An AI agent queries the same file, then opens the whole document it points to.
 
@@ -18,12 +17,12 @@ Editing the dictionary leaves your Markdown files as they are. The only exceptio
 
 Every tool reads the same dictionary, so you can start with one and add another later.
 
-<CardGrid>
-  <LinkCard title="Obsidian" description="Edit tags and explore six graph views inside your vault, on desktop and mobile." href="/docs/obsidian/installation/" />
-  <LinkCard title="VS Code" description="Organize project documents, and browse your Obsidian vault from the sidebar." href="/docs/vscode/installation/" />
-  <LinkCard title="TOW" description="Skills that let Claude Code, Codex and Antigravity find and organize your notes." href="/docs/tow/installation/" />
-  <LinkCard title="Core & CLI" description="Check dictionaries and query notes from a terminal, a script or your own code." href="/docs/core/installation/" />
-</CardGrid>
+<Tools tools={[
+  { name: "Obsidian", meta: "Desktop & Mobile", href: '/docs/obsidian/installation/', text: "Edit tags and explore six graph views inside your vault, on desktop and mobile." },
+  { name: "VS Code", meta: "VS Code · Cursor · Open VSX", href: '/docs/vscode/installation/', text: "Organize project documents, and browse your Obsidian vault from the sidebar." },
+  { name: "TOW", meta: "Claude Code · Codex · Antigravity", href: '/docs/tow/installation/', text: "Skills that let Claude Code, Codex and Antigravity find and organize your notes." },
+  { name: "Core & CLI", meta: "npm · Library & CLI", href: '/docs/core/installation/', text: "Check dictionaries and query notes from a terminal, a script or your own code." },
+]} />
 
 ## Learn more
 
