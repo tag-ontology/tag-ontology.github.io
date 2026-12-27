@@ -25,7 +25,7 @@ test('bold closes before a Korean particle', () => {
 });
 
 test('bold spans next to each other keep their pairs', () => {
-  const line = '**설정**·**저장**합니다 **가**(**나**) **다(d)**·**라**는';
+  const line = '**설정**·**저장**합니다 **가**(**나**) **다(d)**·**라**는 `src/**`(**마**)를';
   assert.ok(convert(`# 가\n\n${line}\n`, ko).text.includes(line));
   assert.ok(convert('# 가\n\n**가**·**나(b)**를\n', ko).text.includes('**가**·<strong>나(b)</strong>를'));
 });
